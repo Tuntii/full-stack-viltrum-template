@@ -21,6 +21,8 @@ COPY . .
 RUN /opt/v/v test . && /opt/v/v -prod -o /out/server .
 
 FROM debian:bookworm-slim
+# links the GHCR package to this repository, so the workflow token may push to it
+LABEL org.opencontainers.image.source=https://github.com/Tuntii/full-stack-viltrum-template
 WORKDIR /app
 COPY --from=build /out/server /app/server
 COPY static /app/static

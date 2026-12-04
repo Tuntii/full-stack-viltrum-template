@@ -33,8 +33,7 @@ v test .                # end-to-end tests through handle_raw, no socket
 ```
 
 Serving needs Linux (Viltrum's engine is epoll): on Windows and macOS run the container above, or use WSL2 or a
-Linux VM. `v test .` runs anywhere. Use V 0.5.2: V's master has removed the `json` module this template
-still imports.
+Linux VM. `v test .` runs anywhere, on V 0.5.2 or V master.
 
 | | |
 |--|--|
