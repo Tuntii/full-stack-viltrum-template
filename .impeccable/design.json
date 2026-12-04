@@ -1,369 +1,323 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-23T00:00:00Z",
-  "title": "Design System: Viltrum demo and full-stack template",
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Viltrum datasheet set",
   "extensions": {
     "colorMeta": {
-      "signage-black": {
+      "ink": {
         "role": "primary",
-        "displayName": "Signage Black",
-        "canonical": "#141518",
+        "displayName": "Ink",
         "tonalRamp": [
-          "#141518",
-          "#1a1a1a",
-          "#333333",
-          "#555555",
-          "#777777",
-          "#a3a3a3",
-          "#d6d6d6",
-          "#f2f2f2"
-        ]
-      },
-      "field-white": {
-        "role": "neutral",
-        "displayName": "Field White",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#262626",
-          "#474747",
+          "#111111",
+          "#2b2b2b",
+          "#4a4a4a",
           "#6b6b6b",
           "#8f8f8f",
-          "#b3b3b3",
-          "#d6d6d6",
-          "#f2f2f2",
+          "#c4c4c4",
+          "#ececec",
           "#ffffff"
         ]
       },
-      "platform-gray": {
+      "ink-secondary": {
         "role": "neutral",
-        "displayName": "Platform Gray",
-        "canonical": "#555555",
+        "displayName": "Secondary Ink",
         "tonalRamp": [
-          "#262626",
-          "#3a3a3a",
-          "#555555",
-          "#6e6e6e",
-          "#888888",
-          "#a3a3a3",
-          "#c2c2c2",
-          "#f2f2f2"
+          "#111111",
+          "#2b2b2b",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#8f8f8f",
+          "#c4c4c4",
+          "#ececec",
+          "#ffffff"
         ]
       },
-      "night-gray": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Night Gray",
-        "canonical": "#a3a3a3",
+        "displayName": "Paper",
         "tonalRamp": [
-          "#262626",
-          "#3a3a3a",
-          "#555555",
-          "#6e6e6e",
-          "#888888",
-          "#a3a3a3",
-          "#c2c2c2",
-          "#f2f2f2"
+          "#111111",
+          "#2b2b2b",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#8f8f8f",
+          "#c4c4c4",
+          "#ececec",
+          "#ffffff"
+        ]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Shade",
+        "tonalRamp": [
+          "#111111",
+          "#2b2b2b",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#8f8f8f",
+          "#c4c4c4",
+          "#ececec",
+          "#ffffff"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#d6d6d6",
         "tonalRamp": [
-          "#262626",
-          "#3a3a3a",
-          "#555555",
-          "#6e6e6e",
-          "#888888",
-          "#a3a3a3",
-          "#d6d6d6",
-          "#f2f2f2"
-        ]
-      },
-      "wash": {
-        "role": "neutral",
-        "displayName": "Wash",
-        "canonical": "#f2f2f2",
-        "tonalRamp": [
-          "#262626",
-          "#3a3a3a",
-          "#555555",
-          "#6e6e6e",
-          "#888888",
-          "#a3a3a3",
-          "#d6d6d6",
-          "#f2f2f2"
+          "#111111",
+          "#2b2b2b",
+          "#4a4a4a",
+          "#6b6b6b",
+          "#8f8f8f",
+          "#c4c4c4",
+          "#ececec",
+          "#ffffff"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "The landing headline only; one per page."
+        "displayName": "Part number",
+        "purpose": "The landing title block \"Viltrum\" only."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Landing section titles, one shouting phrase per section."
+        "displayName": "Document title",
+        "purpose": "Titles of /fast/ and /blog/; application notes step down."
+      },
+      "description": {
+        "displayName": "Part description",
+        "purpose": "The one-line description under the part number."
       },
       "title": {
-        "displayName": "Title",
-        "purpose": "Dashboard page title in the top bar."
+        "displayName": "Section head",
+        "purpose": "Numbered section heads, article h2."
       },
-      "station": {
-        "displayName": "Station",
-        "purpose": "Station names on the line."
-      },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "One sentence under the display line, max 44rem."
+      "subtitle": {
+        "displayName": "Subsection head",
+        "purpose": "Numbered subsections, first-page column heads."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Prose, about 34rem to 40rem per column."
+        "purpose": "Prose, 68ch measure."
+      },
+      "table": {
+        "displayName": "Table cell",
+        "purpose": "Cells, tabular figures, numbers right aligned."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Numbered table, figure and example captions; button text."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Field labels above inputs."
+        "purpose": "Table heads, field labels, tags, row buttons, page foot."
       },
-      "column-head": {
-        "displayName": "Column head",
-        "purpose": "Table header cells only, uppercase."
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Test conditions and sources, superscript keyed."
       },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Code, commands, ids, and live measured values; tabular figures."
+      "code": {
+        "displayName": "Code",
+        "purpose": "Listings and inline code only."
       }
     },
-    "shadows": [
-      {
-        "name": "signage-stripe",
-        "value": "inset 0 2px 0 #ffffff",
-        "purpose": "Structural, not elevation: with a 6px black top border, the double rule on the landing band and the dashboard rail."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
         "name": "invert",
-        "value": "120ms ease-out",
-        "purpose": "Background and color swap on plate hover."
+        "value": "background-color 0.12s, color 0.12s",
+        "purpose": "Button and copy-button hover inversion."
       },
       {
-        "name": "arrow-nudge",
-        "value": "160ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Plate arrow slides 3px right on hover."
+        "name": "stage-ink",
+        "value": "90ms per stage; background-color 0.18s",
+        "purpose": "Figure 1 stages ink in order after the real response returns."
       },
       {
-        "name": "ride",
-        "value": "900ms linear",
-        "purpose": "The rider crosses the line; each stop fills at i * 225ms. Removed under reduced motion."
+        "name": "pulse-beat",
+        "value": "0.9s steps(1, end)",
+        "purpose": "Live pulse square inverts once per fresh reading."
       },
       {
-        "name": "depart",
-        "value": "500ms cubic-bezier(0.16, 1, 0.3, 1) after 3200ms",
-        "purpose": "The rider leaves the terminus; the stops fade back over 700ms."
+        "name": "log-fresh",
+        "value": "1.2s steps(1, end)",
+        "purpose": "A newly logged request row lands inverted."
       },
       {
-        "name": "timetable",
-        "value": "first run ~1.2s after load, then every 7000ms while visible",
-        "purpose": "The train runs by itself, each run a real GET /api/v1/health."
-      },
-      {
-        "name": "beat",
-        "value": "1400ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The live pulse beats when a fresh /api/v1/stats reading lands (every 5000ms)."
-      },
-      {
-        "name": "arrive",
-        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "A new row slides into the request log."
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "All motion off under prefers-reduced-motion; values still print."
       }
     ],
     "breakpoints": [
       {
-        "name": "rail-narrow",
+        "name": "wide",
         "value": "1100px"
       },
       {
-        "name": "stack",
-        "value": "900px"
-      },
-      {
-        "name": "compact",
+        "name": "narrow",
         "value": "760px"
       },
       {
-        "name": "narrow",
+        "name": "phone",
         "value": "480px"
-      },
-      {
-        "name": "short",
-        "value": "max-height 560px"
-      },
-      {
-        "name": "pane-composer",
-        "value": "container 44rem"
-      },
-      {
-        "name": "pane-stacked-rows",
-        "value": "container 34rem"
-      },
-      {
-        "name": "root-18",
-        "value": "1800px"
-      },
-      {
-        "name": "root-20",
-        "value": "2400px"
       }
     ],
-    "radii": [
+    "fonts": {
+      "source": "static/fonts/archivo-latin.woff2 (100-900), static/fonts/archivo-narrow-latin.woff2 (400-700), latin subset, self-hosted, font-display swap"
+    },
+    "rasterProvenance": [
       {
-        "name": "radius-sm",
-        "value": "8px",
-        "purpose": "Controls: plates, inputs, the clone box, row buttons, the flash."
+        "asset": "static/og.png",
+        "how": "Drawn from code as SVG, rendered by ImageMagick on the build host with static Archivo and Archivo Narrow TTFs (400-700) cut from the same woff2, installed in /usr/local/share/fonts/archivo."
       },
       {
-        "name": "radius",
-        "value": "12px",
-        "purpose": "Containers: cards, the request log, code blocks."
+        "asset": "/fast/chart.svg (README and og chart card)",
+        "how": "viltrum benches/fast/results.py chart_svg, same renderer."
       },
       {
-        "name": "pill",
-        "value": "999px",
-        "purpose": "Tags."
+        "asset": "/blog/ application note link cards",
+        "how": "viltrum-site build.py og_svg, same renderer."
+      },
+      {
+        "asset": "all",
+        "how": "No image generation was used."
       }
+    ],
+    "openItems": [
+      "chart.svg viewed through <img> (README, landing Figure 2) falls back to the system narrow sans; embedding the font was declined to keep a second copy of it out of the framework repo."
     ]
   },
   "components": [
     {
-      "name": "Plate",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "plate",
-      "description": "Primary action: a square black sign that inverts on hover; arrow for plates that go somewhere.",
-      "html": "<button class=\"ds-plate\">Open the live dashboard <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 10h12M11 5l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg></button>",
-      "css": ".ds-plate { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0 1.25rem; border: 2px solid #000; border-radius: 0; background: #000; color: #fff; font-family: \"Helvetica Neue\", Helvetica, \"Nimbus Sans\", Arial, sans-serif; font-weight: 700; font-size: 1.0625rem; cursor: pointer; transition: background-color 120ms ease-out, color 120ms ease-out; } .ds-plate svg { width: 1.25rem; height: 1.25rem; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plate:hover { background: #fff; color: #000; } .ds-plate:hover svg { transform: translateX(3px); } .ds-plate:focus-visible { outline: 3px solid #000; outline-offset: 2px; } .ds-plate:disabled { cursor: progress; background: #f2f2f2; color: #555; border-color: #d6d6d6; }"
+      "refersTo": "button-primary",
+      "description": "The one strong action: Open the live dashboard, Add item.",
+      "html": "<button class=\"ds-btn\">Open the live dashboard <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 10h12M11 5l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:0 1.125rem;border:2px solid #111;border-radius:0;background:#111;color:#fff;font:600 1.0625rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;cursor:pointer;transition:background-color .12s,color .12s}.ds-btn:hover{background:#fff;color:#111}.ds-btn:focus-visible{outline:3px solid #111;outline-offset:3px}.ds-btn svg{width:1.125rem;height:1.125rem}"
     },
     {
-      "name": "Quiet Plate",
+      "name": "Quiet Button",
       "kind": "button",
-      "refersTo": "plate-quiet",
-      "description": "Secondary action on white: outlined plate that fills black on hover.",
-      "html": "<button class=\"ds-plate-quiet\">Send a request</button>",
-      "css": ".ds-plate-quiet { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.25rem; border: 2px solid #000; border-radius: 0; background: #fff; color: #000; font-family: \"Helvetica Neue\", Helvetica, \"Nimbus Sans\", Arial, sans-serif; font-weight: 700; font-size: 1.0625rem; cursor: pointer; transition: background-color 120ms ease-out, color 120ms ease-out; } .ds-plate-quiet:hover { background: #000; color: #fff; } .ds-plate-quiet:focus-visible { outline: 3px solid #000; outline-offset: 2px; }"
-    },
-    {
-      "name": "Row Button",
-      "kind": "button",
-      "refersTo": "row-button",
-      "description": "Compact plate for actions inside table rows.",
-      "html": "<button class=\"ds-row-btn\">Delete</button>",
-      "css": ".ds-row-btn { min-height: 2.25rem; padding: 0 0.875rem; border: 2px solid #000; border-radius: 0; background: #fff; color: #000; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; font-size: 0.875rem; font-weight: 700; cursor: pointer; } .ds-row-btn:hover { background: #000; color: #fff; } .ds-row-btn:focus-visible { outline: 3px solid #000; outline-offset: 2px; }"
+      "refersTo": "button-quiet",
+      "description": "Secondary actions: Run test, Sign out (small).",
+      "html": "<button class=\"ds-btn-q\">Run test</button>",
+      "css": ".ds-btn-q{min-height:2.25rem;padding:0 .75rem;border:1px solid #111;border-radius:0;background:#fff;color:#111;font:600 .9375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;cursor:pointer;transition:background-color .12s,color .12s}.ds-btn-q:hover{background:#111;color:#fff}.ds-btn-q:focus-visible{outline:3px solid #111;outline-offset:3px}.ds-btn-q:disabled{border-style:dashed;color:#4a4a4a;background:#fff;cursor:progress}"
     },
     {
       "name": "Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Bold label stacked over a square 2px-bordered input.",
-      "html": "<label class=\"ds-field\"><span>Title</span><input class=\"ds-input\" placeholder=\"New item\" /></label>",
-      "css": ".ds-field { display: grid; gap: 0.375rem; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; } .ds-field > span { font-size: 0.875rem; font-weight: 700; } .ds-input { font: inherit; color: #000; background: #fff; border: 2px solid #000; border-radius: 0; padding: 0 0.75rem; min-height: 3rem; width: 100%; box-sizing: border-box; } .ds-input::placeholder { color: #555; } .ds-input:focus-visible { outline: 3px solid #000; outline-offset: 0; }"
+      "description": "Label above a square 1px-framed input.",
+      "html": "<label class=\"ds-field\"><span>Title</span><input placeholder=\"New item\"></label>",
+      "css": ".ds-field{display:grid;gap:.375rem}.ds-field span{font:600 .875rem/1.2 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;color:#111}.ds-field input{font:400 1rem/1.55 Archivo,system-ui,sans-serif;color:#111;min-height:2.75rem;padding:.5rem .75rem;border:1px solid #111;border-radius:0;background:#fff}.ds-field input::placeholder{color:#4a4a4a;opacity:1}.ds-field input:focus-visible{outline:3px solid #111;outline-offset:0}"
+    },
+    {
+      "name": "Doc head",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "The title block every page opens with; current document inverted.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-mark\" href=\"#\">Viltrum</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Datasheet</a><a href=\"#\">Performance</a><a href=\"#\">Evaluation kit</a><a href=\"#\">Docs</a></nav></header>",
+      "css": ".ds-head{display:flex;align-items:center;gap:.5rem 2rem;padding:.75rem 1rem;border-bottom:2px solid #111;background:#fff}.ds-mark{font:600 1.375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;color:#111;text-decoration:none}.ds-nav{display:flex;gap:.25rem;margin-left:auto;font:500 1rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .75rem;color:#111;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:2px}.ds-nav a[aria-current]{background:#111;color:#fff}.ds-nav a:focus-visible{outline:3px solid #111;outline-offset:2px}"
+    },
+    {
+      "name": "Characteristics table",
+      "kind": "custom",
+      "refersTo": "table-head",
+      "description": "Numbered caption, 2px rules top and bottom, Shade head, hairline rows, Conditions in secondary ink.",
+      "html": "<table class=\"ds-tbl\"><caption>Table 2. This server, right now<sup>(2)</sup></caption><thead><tr><th>Parameter</th><th class=\"n\">Value</th><th>Conditions</th></tr></thead><tbody><tr><td class=\"p\">Round trip, this visit</td><td class=\"n\">32.5 ms</td><td class=\"c\">GET /api/v1/health</td></tr><tr><td class=\"p\">Workers</td><td class=\"n\">2</td><td class=\"c\">VILTRUM_WORKERS</td></tr></tbody></table>",
+      "css": ".ds-tbl{width:100%;border-collapse:collapse;border-top:2px solid #111;border-bottom:2px solid #111;font:400 .9375rem/1.4 Archivo,system-ui,sans-serif;color:#111}.ds-tbl caption{caption-side:top;text-align:left;padding-bottom:.5rem;font:600 .9375rem/1.3 \"Archivo Narrow\",\"Arial Narrow\",sans-serif}.ds-tbl sup{font-size:.7em;line-height:0}.ds-tbl th{padding:.5rem .75rem;background:#ececec;border-bottom:1px solid #111;font:600 .875rem/1.25 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;text-align:left}.ds-tbl td{padding:.5rem .75rem;border-bottom:1px solid #c4c4c4}.ds-tbl tr:last-child td{border-bottom:0}.ds-tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-tbl .p{font-weight:600}.ds-tbl .c{color:#4a4a4a}"
     },
     {
       "name": "Tag",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Square role chip: outlined for the ordinary value, solid for the elevated one.",
-      "html": "<span class=\"ds-tag\">user</span> <span class=\"ds-tag ds-tag-solid\">superuser</span>",
-      "css": ".ds-tag { display: inline-block; padding: 0 0.5rem; border: 2px solid #000; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; font-size: 0.8125rem; font-weight: 700; } .ds-tag-solid { background: #000; color: #fff; }"
+      "description": "Role tag; solid variant inverts.",
+      "html": "<span class=\"ds-tag\">user</span> <span class=\"ds-tag ds-solid\">superuser</span>",
+      "css": ".ds-tag{display:inline-block;padding:.125rem .5rem;border:1px solid #111;color:#111;background:#fff;font:600 .8125rem/1.3 \"Archivo Narrow\",\"Arial Narrow\",sans-serif}.ds-solid{background:#111;color:#fff}"
     },
     {
-      "name": "Rail",
-      "kind": "nav",
-      "refersTo": "rail-link",
-      "description": "Dashboard rail: disc bullets, filled white for the current page, barred for a locked one.",
-      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-link\" href=\"#\" aria-current=\"page\"><span class=\"ds-disc\"></span>Items</a><a class=\"ds-rail-link\" href=\"#\"><span class=\"ds-disc\"></span>Account</a><span class=\"ds-rail-link ds-locked\"><span class=\"ds-disc\"></span>Users</span></nav>",
-      "css": ".ds-rail { display: grid; gap: 0.25rem; width: 15rem; padding: 1.25rem 1rem; background: #000; border-top: 6px solid #000; box-shadow: inset 0 2px 0 #fff; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; } .ds-rail-link { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0 0.5rem; font-weight: 700; font-size: 1.0625rem; text-decoration: none; color: #a3a3a3; } .ds-disc { position: relative; width: 1rem; height: 1rem; border-radius: 50%; border: 3px solid currentColor; flex: none; box-sizing: border-box; } a.ds-rail-link:hover { color: #fff; } .ds-rail-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .ds-rail-link[aria-current=\"page\"] { color: #fff; } .ds-rail-link[aria-current=\"page\"] .ds-disc { background: #fff; border-color: #fff; } .ds-locked { cursor: not-allowed; } .ds-locked .ds-disc::after { content: \"\"; position: absolute; left: 50%; top: 50%; width: 150%; height: 3px; background: currentColor; transform: translate(-50%, -50%) rotate(-45deg); }"
-    },
-    {
-      "name": "The Line",
-      "kind": "custom",
-      "refersTo": "stop",
-      "description": "Signature: stations as outlined discs on a 6px black rule; stops fill black as the request passes.",
-      "html": "<ol class=\"ds-line\"><li><span class=\"ds-stop ds-lit\"></span><b>Accept</b><span>One epoll worker per CPU</span></li><li><span class=\"ds-stop\"></span><b>Parse</b><span>In place, no allocation</span></li><li><span class=\"ds-stop\"></span><b>Write</b><span>Batched into one write</span></li></ol>",
-      "css": ".ds-line { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; } .ds-line::before { content: \"\"; position: absolute; left: 0; right: 0; top: 0.875rem; height: 6px; background: #000; } .ds-line li { position: relative; display: grid; gap: 0.25rem; padding-right: 1.5rem; } .ds-stop { position: relative; z-index: 1; width: 2.25rem; height: 2.25rem; box-sizing: border-box; border-radius: 50%; border: 6px solid #000; background: #fff; margin-bottom: 0.75rem; } .ds-lit { background: #000; } .ds-line b { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.1; } .ds-line li > span:last-child { color: #555; font-size: 0.9375rem; line-height: 1.4; }"
-    },
-    {
-      "name": "Departure Strip",
-      "kind": "custom",
-      "refersTo": "departure-strip",
-      "description": "Black strip of live process readings: night-gray labels, white bold mono values.",
-      "html": "<p class=\"ds-strip\"><span>Viltrum <b>1.5.0</b></span><span>workers <b>2</b></span><span>up <b>48 s</b></span></p>",
-      "css": ".ds-strip { display: flex; flex-wrap: wrap; gap: 0.5rem 2.25rem; align-items: center; margin: 0; padding: 1rem 2rem; background: #000; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; font-size: 1.25rem; } .ds-strip span { color: #a3a3a3; } .ds-strip b { color: #fff; font-family: ui-monospace, \"SF Mono\", \"Cascadia Mono\", Menlo, Consolas, monospace; font-weight: 700; font-variant-numeric: tabular-nums; }"
-    },
-    {
-      "name": "Table",
+      "name": "Evaluate box",
       "kind": "card",
-      "refersTo": "row-button",
-      "description": "Ruled table: header between 2px black rules, hairline rows, mono ids, gray descriptions.",
-      "html": "<table class=\"ds-table\"><thead><tr><th>Id</th><th>Title</th><th>Description</th></tr></thead><tbody><tr><td class=\"ds-num\">1</td><td class=\"ds-strong\">First item</td><td class=\"ds-desc\">Lives in memory</td></tr></tbody></table>",
-      "css": ".ds-table { width: 100%; border-collapse: collapse; font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; } .ds-table th, .ds-table td { text-align: left; vertical-align: top; padding: 0.875rem 1rem 0.875rem 0; border-bottom: 1px solid #d6d6d6; } .ds-table th { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; border-top: 2px solid #000; border-bottom: 2px solid #000; } .ds-num { font-family: ui-monospace, \"SF Mono\", Menlo, Consolas, monospace; font-size: 0.875rem; } .ds-strong { font-weight: 700; } .ds-desc { color: #555; }"
+      "refersTo": "evaluate-box",
+      "description": "The 2px-framed action box in the landing title block.",
+      "html": "<div class=\"ds-eval\"><p>Evaluate it</p><button>Open the live dashboard</button><div class=\"ds-copy\"><code>v install Tuntii.Viltrum</code><button>Copy</button></div><small>Signs you in as admin@example.com.</small></div>",
+      "css": ".ds-eval{display:grid;gap:.625rem;padding:1.125rem;border:2px solid #111;background:#fff;max-width:25rem;color:#111}.ds-eval p{margin:0;font:600 .9375rem/1.3 \"Archivo Narrow\",\"Arial Narrow\",sans-serif}.ds-eval>button{min-height:3.25rem;border:2px solid #111;border-radius:0;background:#111;color:#fff;font:600 1.1875rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;text-align:left;padding:0 1.125rem;cursor:pointer}.ds-eval>button:hover{background:#fff;color:#111}.ds-copy{display:flex;border:1px solid #111;min-height:2.75rem}.ds-copy code{flex:1;display:flex;align-items:center;padding:0 .875rem;font:.9375rem ui-monospace,Menlo,Consolas,monospace}.ds-copy button{border:0;border-left:1px solid #111;background:#fff;color:#111;padding:0 .875rem;font:600 .9375rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif;cursor:pointer}.ds-copy button:hover{background:#111;color:#fff}.ds-eval small{font-size:.8125rem;color:#4a4a4a}"
+    },
+    {
+      "name": "Kit index link",
+      "kind": "nav",
+      "refersTo": "rail-link-current",
+      "description": "Numbered evaluation kit pages between 2px rules; current inverted.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\" aria-current=\"page\"><span>1</span>Items</a><a href=\"#\"><span>2</span>Users</a><a href=\"#\"><span>3</span>Account</a></nav>",
+      "css": ".ds-rail{display:grid;border-top:2px solid #111;border-bottom:2px solid #111;max-width:13.5rem}.ds-rail a{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:0 .75rem;border-bottom:1px solid #c4c4c4;color:#111;text-decoration:none;font:600 1.0625rem/1 \"Archivo Narrow\",\"Arial Narrow\",sans-serif}.ds-rail a:last-child{border-bottom:0}.ds-rail a:hover{text-decoration:underline;text-decoration-thickness:2px}.ds-rail a[aria-current]{background:#111;color:#fff}.ds-rail span{min-width:1rem;font-variant-numeric:tabular-nums}"
     }
   ],
   "narrative": {
-    "northStar": "The Transit Line",
-    "overview": "Every surface is signage for a request's trip through Viltrum. Black bands and a black rail carry the identity the way a station sign does; the white field below is where the reading happens. The logo's disc-and-V is the system's bullet: a filled white disc means \"here\", an outlined disc means \"elsewhere\", a barred disc means \"closed\". A single 6px black rule is the line itself; it runs across the landing's first viewport, then turns and runs down the left edge past every section, which are its stops.\n\nThe palette is the logo's, nothing more: pure black, pure white, and grays that only exist to rule lines and step text down. Type is a system grotesk set heavy and tight at sign scale, with monospace reserved for code and measured values. Density is calm: one focal move per view, generous white field, and every number on the page is a live reading from the process serving it. There are no shadows, gradients, hosted fonts, images other than the logo, or color of any kind. The black and white palette, the system font stack, and the zero hosted-asset rule are user-pinned decisions, not defaults.",
+    "northStar": "The Component Datasheet",
+    "overview": "Viltrum is documented the way a chip vendor documents a part. Every page of v.rustapi.cloud is one document of a set: the Datasheet (`/`), Performance characteristics (`/fast/`), Application notes (`/blog/`) and the Evaluation kit (`/login`, `/items`, `/users`, `/account`). All of them link one stylesheet, `/static/sheet.css`, served by this binary, and every byte (fonts included) comes from the same origin. The sheet is white, the print is black, and the structure is carried by ruled lines, numbered sections and captioned tables, never by color, boxes with shadows, or decoration.\n\nDensity is a reference document's density: compact tables with tabular figures, short captions that a reader can cite (\"Table 2\", \"Figure 1\", \"Section 9\"), test conditions as superscript footnotes, and prose held to a 68ch measure. The pages are light only. State is shown by inverting black and white, and anything that moves snaps rather than fades.\n\nNumbers on these pages are readings, not claims. A table shows a measured spread (typ/max) only where one exists; the landing's live readings are single values, so their tables are Value + Conditions. Raster figures (the link cards, the chart card) are drawn from code in the same black and white, with the same type.",
     "keyCharacteristics": [
-      "Monochrome: black #000 and white #fff, grays for rules and secondary text only.",
-      "Square corners everywhere; the only round shapes are discs (stops, bullets, the logo).",
-      "2px black rules for structure, 1px hairlines for rows, 6px black for the line.",
-      "Interaction is inversion: black becomes white and white becomes black.",
-      "System grotesk at weight 700 to 800 with negative tracking for headings; mono for code and live values."
+      "Two inks only: black print (#111111) on white paper (#ffffff); gray for secondary text and hairlines, never a hue.",
+      "Archivo Narrow names things (part number, section heads, captions, table heads, nav, buttons); Archivo carries prose and cells; mono only in code.",
+      "Ruled structure: 2px black rules open and frame, 1px black rules divide, light gray hairlines separate table rows.",
+      "Square corners and no shadows, anywhere.",
+      "Every page opens with the same title block (doc head) and closes with the same page foot naming the document and its revision.",
+      "State change inverts black and white."
     ],
     "rules": [
       {
-        "name": "The Logo Palette Rule",
-        "body": "Black and white are the identity; grays only rule lines or step text down. No hue, no gradient, no tint enters the system.",
+        "name": "The Two Inks Rule",
+        "body": "Nothing on the set has a hue: not links, not states, not charts, not the link cards. If a new element needs emphasis, it gets weight, size, a rule or an inversion.",
         "section": "colors"
       },
       {
         "name": "The Inversion Rule",
-        "body": "A state change swaps black and white (hover, current, selected, solid tag). There is no third \"accent\" state color.",
+        "body": "A state is shown by swapping ink and paper: the current document in the doc nav, the current kit page, button hover, the Figure 1 stage the request has reached, a freshly logged request, the live pulse square, a solid tag, the flash message.",
         "section": "colors"
       },
       {
-        "name": "The Machine Voice Rule",
-        "body": "Mono appears only where the text is code or a measured value. Prose, labels, and headings are always the grotesk.",
+        "name": "The Narrow Names Rule",
+        "body": "Archivo Narrow names things (part number, document titles, section heads, captions, table heads, nav, buttons, tags, the page foot). Archivo is for sentences and cell values. Mono appears only where the text is code.",
         "section": "typography"
       },
       {
-        "name": "The Bundled Type Rule",
-        "body": "Fonts come from the operating system. The binary serves no font files and the page loads none from anywhere else.",
+        "name": "The Citable Number Rule",
+        "body": "Section heads carry their number in a fixed-width slot (2.25rem, tabular), and every table, figure and listing carries a numbered caption in sentence case. Captions are never uppercase or tracked open.",
         "section": "typography"
       },
       {
-        "name": "The Flat Sign Rule",
-        "body": "Nothing lifts, glows, or casts. Hierarchy comes from inversion, weight, and rules.",
+        "name": "The Rule Weights Rule",
+        "body": "2px ink: doc head bottom, page foot top, section heads, table top and bottom, the Evaluate box, the log, the empty state. 1px ink: column dividers, the kit index edge, controls, listings, figures, blockquotes, table head underline. 1px Hairline: between body rows only. No other weights.",
         "section": "elevation"
       },
       {
-        "name": "The Only Curve Rule",
-        "body": "If it is round, it is a disc from the logo's vocabulary. Every other corner is square.",
-        "section": "shapes"
+        "name": "The No Shadow Rule",
+        "body": "No `box-shadow` or `filter: drop-shadow` on any surface, including the link cards.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** invert black and white for every state change; hover, current, and selected share one move.",
-      "**Do** use 2px black borders for controls and structure, 1px hairline only between rows, and 6px only for the line.",
-      "**Do** keep every corner square; use the disc only for stops, bullets, and the logo.",
-      "**Do** set mono only for code, commands, ids, and measured values, with tabular figures.",
-      "**Do** show the 3px focus outline in the opposite color of its ground.",
-      "**Do** mark destinations with the logo's disc grammar: filled is here, outlined is elsewhere, barred is closed.",
-      "**Do** show only live readings from the process in strips and counters."
+      "**Do** link `/static/sheet.css` from every page of the set and open it with the doc head and close it with the page foot.",
+      "**Do** mark state by inverting ink and paper (#111111 / #ffffff).",
+      "**Do** use 2px ink rules to open and frame, 1px ink rules to divide, Hairline (#c4c4c4) only between rows.",
+      "**Do** number sections and caption every table, figure and listing (\"Table 2. ...\"), in sentence case.",
+      "**Do** put test conditions in a Conditions column or a superscript footnote, and show typ/max only where a measured spread exists.",
+      "**Do** keep numbers tabular and right aligned, and keep prose at 68ch or less.",
+      "**Do** self-host every font and asset on the same origin.",
+      "**Do** draw icons as inline SVG in `currentColor`, and raster cards from code in the same two inks and type.",
+      "**Do** snap animated state changes (`steps(1, end)`) and turn all motion off under reduced motion."
     ],
     "donts": [
-      "**Don't** introduce any hue, tint, or gradient; the palette is the logo's black and white.",
-      "**Don't** add drop shadows or lifted surfaces; the only box-shadow is the band's inset signage stripe.",
-      "**Don't** load fonts, images, icon sets, or scripts from anywhere but the binary; type comes from the system stack and icons are inline SVG.",
-      "**Don't** round rectangles; no border-radius except the 50% disc.",
-      "**Don't** use hairline gray for text, or platform gray on black (use night gray there)."
+      "**Don't** introduce any hue, gradient or tinted surface, including in charts and link cards.",
+      "**Don't** add a dark theme; the set is light only (`color-scheme: light`).",
+      "**Don't** round a corner or cast a shadow.",
+      "**Don't** set captions, labels or headings in uppercase or with open (positive) letter spacing; display type only tightens (-0.01em to -0.03em).",
+      "**Don't** use Secondary Ink for primary text or for an interactive label, except a locked kit page.",
+      "**Don't** use mono outside code, or Archivo Narrow for running prose.",
+      "**Don't** add a page number to the page foot.",
+      "**Don't** load fonts, scripts or images from a third-party host.",
+      "**Don't** print a figure that is not read from live data or a linked source."
     ]
   }
 }

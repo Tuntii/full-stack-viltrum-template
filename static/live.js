@@ -1,12 +1,13 @@
 // Keeps the pages live with real readings from this server:
-// - the line: a train every few seconds is a real GET /api/v1/health, timed;
-// - the departure strip and the dashboard's status line poll /api/v1/stats,
-//   and the uptime clock ticks between polls;
-// - the clone command copies.
+// - Figure 1's "Run test" sends a real GET /api/v1/health, and the path inks
+//   in only once the response is back; the round trip goes into Table 2;
+// - Table 2, Table 3 and the kit's status line poll /api/v1/stats, and the
+//   uptime clock ticks between polls;
+// - the install line copies.
 // Everything pauses while the tab is hidden. Without JS the pages are complete.
 (function () {
-  var TRAIN_MS = 7000;
   var POLL_MS = 5000;
+  var STEP_MS = 90;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function plural(n, word) {
@@ -19,46 +20,59 @@
     return Math.floor(s / 3600) + ':' + (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
   }
 
-  // ---- The line -----------------------------------------------------------
+  // ---- Figure 1: the test -------------------------------------------------
   var send = document.getElementById('send');
   var out = document.getElementById('rtt');
+  var rttCell = document.getElementById('rtt-cell');
   var said = document.getElementById('rtt-status');
-  var line = document.querySelector('.line');
+  var stages = document.querySelectorAll('#path li');
   var busy = false;
 
-  function ride(manual) {
-    if (busy || !line) return;
-    busy = true;
-    // Only a press shows the plate as busy; the timetable runs quietly.
-    if (manual && send) send.disabled = true;
-    line.classList.remove('go');
-    void line.offsetWidth;
-    line.classList.add('go');
-    var t0 = performance.now();
-    var arrive = new Promise(function (done) {
-      setTimeout(done, reduced.matches ? 0 : 900);
+  // ink the stages one after another, the way the request went through them
+  function ink(done) {
+    stages.forEach(function (li) { li.classList.remove('on'); });
+    if (reduced.matches) { stages[stages.length - 1].classList.add('on'); done(); return; }
+    // each stage inks as the request reaches it and lets go as it moves on;
+    // the last one, holding the measured value, stays inked
+    stages.forEach(function (li, i) {
+      setTimeout(function () {
+        li.classList.add('on');
+        if (i > 0) stages[i - 1].classList.remove('on');
+      }, i * STEP_MS);
     });
-    var req = fetch('/api/v1/health', { cache: 'no-store' }).then(function (res) {
+    setTimeout(done, stages.length * STEP_MS);
+  }
+
+  function run(manual) {
+    if (busy || !out) return;
+    busy = true;
+    if (send) { send.disabled = true; send.textContent = 'Running'; }
+    var t0 = performance.now();
+    fetch('/api/v1/health', { cache: 'no-store' }).then(function (res) {
       return res.text().then(function () {
-        return res.status + ' ' + (res.ok ? 'OK' : res.statusText) + ' in ' + (performance.now() - t0).toFixed(1) + ' ms';
+        var ms = (performance.now() - t0).toFixed(1) + ' ms';
+        return { ok: res.ok, line: res.status + ' ' + (res.ok ? 'OK' : res.statusText) + ' in ' + ms, ms: ms };
       });
     }, function () {
-      return 'No answer; the server may be restarting.';
-    });
-    Promise.all([req, arrive]).then(function (r) {
-      out.textContent = r[0];
-      poll(); // the train's own request shows up in the log
-      if (manual && said) said.textContent = 'Round trip: ' + r[0];
-      if (send) send.disabled = false;
-      busy = false;
+      return { ok: false, line: 'No answer; the server may be restarting.', ms: 'No answer' };
+    }).then(function (r) {
+      var finish = function () {
+        out.textContent = r.line;
+        if (rttCell) rttCell.textContent = r.ms;
+        if (manual && said) said.textContent = 'Round trip: ' + r.line;
+        if (send) { send.disabled = false; send.textContent = 'Run again'; }
+        busy = false;
+        poll(); // the test's own request shows up in Table 3
+      };
+      if (r.ok) ink(finish); else finish();
     });
   }
 
-  if (send && out && line) {
+  if (send && out) {
     send.hidden = false;
-    send.addEventListener('click', function () { ride(true); });
-    setTimeout(function () { if (!document.hidden) ride(false); }, 1200);
-    setInterval(function () { if (!document.hidden) ride(false); }, TRAIN_MS);
+    send.addEventListener('click', function () { run(true); });
+    // one measurement on arrival, so the table never shows an empty cell for long
+    setTimeout(function () { if (!document.hidden) run(false); }, 900);
   }
 
   // ---- Live readings ------------------------------------------------------

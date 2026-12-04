@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>@{page.title} · Viltrum dashboard</title>
+  <title>@{page.title} · Viltrum evaluation kit</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/static/style.css?v=8" />
+  <link rel="stylesheet" href="/static/sheet.css?v=1" />
 </head>
-<body class="app">
-  <aside class="rail">
-    <a class="brand" href="/"><img src="/static/logo-white.svg" alt="" width="40" height="40" />Viltrum</a>
-    <nav class="rail-nav" aria-label="Dashboard">@{rail}</nav>
-    <div class="rail-foot">@{rail_foot}</div>
-  </aside>
-  <div class="work">
-    <header class="bar">
-      <h1>Items</h1>
-      <span class="count">@{count}</span>
-      <span class="api">JSON: GET /api/v1/items/ with this cookie or a Bearer token</span>
-    </header>
-    <main class="pane">
+<body>
+  @{head}
+  <div class="kit">
+    <aside class="kit-index" aria-label="Evaluation kit">
+      <p class="cap">Evaluation kit</p>
+      <nav class="kit-nav" aria-label="Kit pages">@{rail}</nav>
+      <div class="kit-foot">@{rail_foot}</div>
+    </aside>
+    <main class="kit-main">
+      <header class="kit-bar">
+        <h1>Items</h1>
+        <span class="count">@{count}</span>
+        <span class="api">JSON: <code>GET /api/v1/items/</code> with this cookie or a Bearer token</span>
+      </header>
       <p class="flash" role="status">@{page.flash}</p>
       <form class="composer" method="post" action="/items">
         <label class="field">
@@ -30,16 +31,17 @@
           <span>Description</span>
           <input name="description" maxlength="2000" placeholder="Optional" />
         </label>
-        <button type="submit" class="plate">Add item</button>
+        <button type="submit" class="btn">Add item</button>
       </form>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Id</th><th>Title</th><th>Description</th><th class="opt">Owner</th><th><span class="sr-only">Actions</span></th></tr></thead>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th class="num">Id</th><th>Title</th><th>Description</th><th class="num opt">Owner</th><th><span class="sr-only">Actions</span></th></tr></thead>
           <tbody>@{rows}</tbody>
         </table>
       </div>
     </main>
   </div>
-  <script src="/static/live.js?v=6" defer></script>
+  @{foot}
+  <script src="/static/live.js?v=7" defer></script>
 </body>
 </html>

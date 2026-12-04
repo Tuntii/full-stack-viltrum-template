@@ -60,7 +60,7 @@ Linux VM. `v test .` runs anywhere, on V 0.5.2 or V master.
   routes_web.v      # browser pages + forms
   routes_api.v      # /api/v1 JSON
   templates/        # HTML shells (V $tmpl)
-  static/           # style.css, live.js (live readings, the train), the logo variants
+  static/           # sheet.css (the whole site, /fast/ and /blog/ too), fonts/, live.js (live readings, the test), logos
   scripts/setup.sh
 ```
 
