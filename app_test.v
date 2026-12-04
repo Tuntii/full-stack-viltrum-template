@@ -131,7 +131,7 @@ fn test_flash_is_escaped() {
 }
 
 fn test_static_css() {
-	res := get(demo_app(), '/static/style.css', '')
+	res := get(demo_app(), '/static/sheet.css', '')
 	assert status_of(res) == 200 && header_of(res, 'Content-Type').starts_with('text/css')
 	assert header_of(res, 'Cache-Control') == 'max-age=3600'
 }
@@ -141,18 +141,18 @@ fn test_landing() {
 	page := get(app, '/', 'X-Forwarded-Proto: https\r\n')
 	assert status_of(page) == 200
 	body := body_of(page)
-	assert body.contains('Viltrum owns the wire')
+	assert body.contains('HTTP framework for V<br />that owns the wire')
 	// the one-click demo sign-in and the live process facts
 	assert body.contains('name="email" value="admin@example.com"')
 	assert body.contains('1 item, 1 user')
 	assert body.contains('curl -s https://x/api/v1/health')
-	assert !body.contains('href="/items"')
+	assert !body.contains('class="btn" href="/items"')
 	// signed in, the landing links to the dashboard instead
 	login := send(app, 'POST', '/login', '', 'application/x-www-form-urlencoded',
 		'email=admin%40example.com&password=changethis')
 	jar := 'Cookie: ${header_of(login, 'Set-Cookie').all_before(';')}\r\n'
 	signed_in := body_of(get(app, '/', jar))
-	assert signed_in.contains('href="/items"') && !signed_in.contains('name="password"')
+	assert signed_in.contains('class="btn" href="/items"') && !signed_in.contains('name="password"')
 }
 
 fn test_login_is_the_locked_dashboard() {

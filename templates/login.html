@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>@{page.title} · Viltrum dashboard</title>
+  <title>@{page.title} · Viltrum evaluation kit</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/static/style.css?v=8" />
+  <link rel="stylesheet" href="/static/sheet.css?v=1" />
 </head>
-<body class="app">
-  <aside class="rail">
-    <a class="brand" href="/"><img src="/static/logo-white.svg" alt="" width="40" height="40" />Viltrum</a>
-    <nav class="rail-nav" aria-label="Dashboard">@{rail}</nav>
-    <div class="rail-foot">@{rail_foot}</div>
-  </aside>
-  <div class="work">
-    <header class="bar">
-      <h1>Sign in</h1>
-      <span class="api">Or use the API: POST /api/v1/login/access-token</span>
-    </header>
-    <main class="pane">
+<body>
+  @{head}
+  <div class="kit">
+    <aside class="kit-index" aria-label="Evaluation kit">
+      <p class="cap">Evaluation kit</p>
+      <nav class="kit-nav" aria-label="Kit pages">@{rail}</nav>
+      <div class="kit-foot">@{rail_foot}</div>
+    </aside>
+    <main class="kit-main">
+      <header class="kit-bar">
+        <h1>Sign in</h1>
+        <span class="api">Or use the API: <code>POST /api/v1/login/access-token</code></span>
+      </header>
       <p class="flash" role="alert">@{page.flash}</p>
       <div class="signin">
         <form method="post" action="/login">
@@ -30,18 +31,20 @@
             <span>Password</span>
             <input name="password" type="password" required value="changethis" autocomplete="current-password" />
           </label>
-          <button type="submit" class="plate">Sign in <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+          <div><button type="submit" class="btn">Sign in <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
           <p class="note">The demo account is filled in: admin@@example.com, password changethis.</p>
         </form>
-        <div class="locked">
-          <table>
-            <thead><tr><th>Id</th><th>Title</th><th>Description</th><th>Owner</th></tr></thead>
-            <tbody><tr><td colspan="4" class="closed"><span class="disc"></span>@{behind}</td></tr></tbody>
+        <div class="locked tbl-wrap">
+          <table class="tbl">
+            <caption>Items, locked until you sign in</caption>
+            <thead><tr><th class="num">Id</th><th>Title</th><th>Description</th><th class="num">Owner</th></tr></thead>
+            <tbody><tr><td colspan="4" class="empty">@{behind}</td></tr></tbody>
           </table>
         </div>
       </div>
     </main>
   </div>
-  <script src="/static/live.js?v=6" defer></script>
+  @{foot}
+  <script src="/static/live.js?v=7" defer></script>
 </body>
 </html>
