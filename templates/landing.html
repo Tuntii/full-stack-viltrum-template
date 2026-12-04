@@ -4,16 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Viltrum · HTTP framework for V</title>
-  <meta name="description" content="Viltrum is an HTTP framework for V with its own HTTP/1.1 engine. This page and its demo dashboard are served by it." />
+  <meta name="description" content="Viltrum is an HTTP framework for V with its own HTTP/1.1, HTTP/2, HTTP/3, WebSocket and TLS 1.3 engine. This page and its demo dashboard are served by it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Viltrum" />
+  <meta property="og:title" content="Viltrum: an HTTP framework for V that owns the wire" />
+  <meta property="og:description" content="Its own HTTP/1.1, HTTP/2, HTTP/3, WebSocket and TLS 1.3 engine. One epoll worker per CPU, no allocation per request, no third-party code." />
+  <meta property="og:url" content="https://v.rustapi.cloud/" />
+  <meta property="og:image" content="https://v.rustapi.cloud/static/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/static/style.css?v=5" />
+  <link rel="stylesheet" href="/static/style.css?v=8" />
 </head>
 <body>
   <header class="band">
     <a class="brand" href="/"><img src="/static/logo-white.svg" alt="" width="56" height="56" />Viltrum</a>
     <nav class="band-nav" aria-label="Viltrum">
       <a href="https://github.com/Tuntii/viltrum/tree/main/docs">Docs</a>
-      <a href="https://github.com/Tuntii/viltrum">GitHub</a>
+      <a href="/fast/">Benchmarks</a>
+      <a class="star" href="https://github.com/Tuntii/viltrum"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a>
     </nav>
     @{band_action}
   </header>
@@ -21,14 +31,26 @@
     <div class="first">
       <section class="hero">
         <div class="hero-copy">
-          <h1>You write routes. Viltrum owns the wire.</h1>
-          <p class="lede">An HTTP framework for V with its own HTTP/1.1 engine: one epoll worker per CPU, pipelining, no allocation per request inside the framework, and no third-party code underneath.</p>
+          <h1>You write routes. Viltrum owns the wire</h1>
+          <p class="lede">An HTTP framework for V with its own engine for HTTP/1.1, HTTP/2, HTTP/3, WebSocket and TLS 1.3: one epoll worker per CPU, no allocation per request, and no third-party code underneath.</p>
+          <div class="ranks">
+            <p class="ranks-head">Place among <a href="https://http-arena.com/frameworks/viltrum/">HttpArena</a>'s Experimental frameworks, December 2026</p>
+            <ol class="ranks-list">
+              <li><a href="https://http-arena.com/board/websocket/#type=experimental&amp;tuned=0"><b>1st</b>WebSocket</a></li>
+              <li><a href="https://http-arena.com/board/short-lived/#type=experimental&amp;tuned=0"><b>1st</b>Short-lived connections</a></li>
+              <li><a href="https://http-arena.com/board/latency-10k/#type=experimental&amp;tuned=0"><b>1st</b>Latency at 10K req/s</a></li>
+              <li><a href="https://http-arena.com/#type=experimental&amp;tuned=0"><b>2nd</b>HTTP/1.1</a></li>
+              <li><a href="https://http-arena.com/board/http2/#type=experimental&amp;tuned=0"><b>2nd</b>HTTP/2</a></li>
+            </ol>
+            <a class="ranks-more" href="/fast/">Every commit on main, measured with callgrind</a>
+          </div>
           <div class="actions">
             @{hero_action}
             <div class="clone">
-              <code id="clone-cmd">git clone https://github.com/Tuntii/viltrum.git</code>
+              <code id="clone-cmd">v install Tuntii.Viltrum</code>
               <button type="button" data-copy="clone-cmd" hidden>Copy</button>
             </div>
+            <a class="plate plate-quiet star-plate" href="https://github.com/Tuntii/viltrum"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Star on GitHub</a>
           </div>
           <p class="note">@{hero_note}</p>
         </div>
@@ -71,13 +93,13 @@
     <div class="stops">
       <section class="section" aria-labelledby="one-file">
         <div class="section-text">
-          <h2 id="one-file">A server in one file.</h2>
+          <h2 id="one-file">A server in one file</h2>
           <p>Handlers get a <code>Ctx</code>: request views (<code>path</code>, <code>param</code>, <code>query_param</code>, <code>header</code>, <code>body</code>) and a response writer (<code>text</code>, <code>json</code>, <code>bytes</code>, <code>file</code>).</p>
           <p><strong>Request strings are views</strong> into the connection's buffer, valid until the handler returns. <code>.clone()</code> what you keep.</p>
         </div>
         <pre><code>module main
 
-import viltrum
+import tuntii.viltrum
 
 fn main() {
 	mut app := viltrum.new()
@@ -92,28 +114,143 @@ fn main() {
 }</code></pre>
       </section>
 
+      <section class="section" aria-labelledby="h3">
+        <div class="section-text">
+          <h2 id="h3">HTTP/2, HTTP/3 and gRPC on one port</h2>
+          <p>One TLS listener answers HTTP/1.1 and HTTP/2 by ALPN, and HTTP/3 over QUIC on the same port number over UDP, through the same router, middleware and <code>Ctx</code>. QUIC, its loss recovery and QPACK are Viltrum's own code, like the TLS 1.3 handshake under it.</p>
+          <p>A unary gRPC call is an ordinary route: <code>c.body()</code> holds the request message and <code>c.set_trailer</code> sends <code>grpc-status</code> after the body. No protobuf library comes with it; the handler reads and writes its own fields.</p>
+        </div>
+        <pre><code>mut app := viltrum.new()
+app.get('/', home)
+app.post('/helloworld.Greeter/SayHello', say_hello)
+app.serve([
+	viltrum.Listener{
+		addr:  '0.0.0.0:443'
+		http2: true
+		http3: true // QUIC, same port number, UDP
+		tls:   viltrum.TlsOptions{
+			cert_file: 'certs/site.crt'
+			key_file:  'certs/site.key'
+		&#125;
+	&#125;,
+])!
+
+fn say_hello(mut c viltrum.Ctx) {
+	reply := hello_reply(c.body()) // your protobuf code
+	c.set_trailer('grpc-status', '0')
+	c.bytes(200, 'application/grpc', reply)
+&#125;</code></pre>
+      </section>
+
+      <section class="section" aria-labelledby="routes">
+        <div class="section-text">
+          <h2 id="routes">Routes in groups, middleware in a chain</h2>
+          <p>Patterns take <code>:param</code> and a trailing <code>*rest</code>. A group shares a prefix and its middleware; a route can add its own in front of the handler.</p>
+          <p>Middleware is a plain <code>fn (mut c Ctx)</code>: it calls <code>c.next()</code> to pass the request on, or answers instead. The core ships <code>recover</code>, <code>gzip</code>, <code>cors</code> and <code>logger</code>.</p>
+        </div>
+        <pre><code>fn need_token(mut c viltrum.Ctx) {
+	token := c.header('authorization') or { '' }
+	if token == '' {
+		c.text(401, 'token required\n')
+		return
+	&#125;
+	c.next()
+&#125;
+
+mut app := viltrum.new()
+app.use(viltrum.recover)
+app.use(viltrum.logger)
+
+mut api := app.group('/api/v1', viltrum.cors('*'), need_token)
+api.get('/items/:id', item)
+api.get('/files/*rest', file)
+app.get('/report', viltrum.gzip, report)</code></pre>
+      </section>
+
       <section class="section" aria-labelledby="core">
         <div class="section-text">
-          <h2 id="core">What the core does.</h2>
+          <h2 id="core">What the core does</h2>
           <p>Everything below is in the framework itself, written for it. Serving is Linux only (epoll); handlers build and test on Linux, macOS and Windows.</p>
-          <p>Not in the 1.x core yet: the HTTP client, serving off Linux.</p>
+          <p>Not yet: serving off Linux, and <code>https://</code> upstreams for the HTTP client.</p>
         </div>
         <dl class="spec">
-          <dt>HTTP/1.1</dt><dd>Keep-alive, pipelining, <code>Expect: 100-continue</code>, HEAD. The parser is fuzzed in CI.</dd>
+          <dt>HTTP/1.1</dt><dd>Keep-alive, pipelining, <code>Expect: 100-continue</code>, HEAD. The parsers are fuzzed in CI.</dd>
+          <dt>HTTP/2</dt><dd>Over TLS and cleartext h2c, beside HTTP/1.1 on the same port; HPACK, flow control. h2spec passes 145 of 146.</dd>
+          <dt>HTTP/3</dt><dd>QUIC over UDP on the TLS listener's port number: loss recovery, QPACK, UDP GSO.</dd>
+          <dt>gRPC</dt><dd>Unary calls over HTTP/2, with trailers from <code>c.set_trailer</code>.</dd>
           <dt>Engine</dt><dd>Backpressure, read, idle and write timeouts, <code>max_conns</code>, graceful shutdown on SIGINT and SIGTERM.</dd>
           <dt>Routing</dt><dd>Parameters, trailing wildcards, groups, global and per-route middleware.</dd>
           <dt>JSON</dt><dd><code>c.json(200, value)</code> with a compile-time encoder, no reflection.</dd>
-          <dt>TLS</dt><dd>TLS 1.3 on the same workers; certificates reload from disk without a restart.</dd>
-          <dt>Files</dt><dd>ETag, Last-Modified, 304, byte ranges, <code>sendfile</code> for large files.</dd>
+          <dt>TLS</dt><dd>TLS 1.3 records and handshake on the same workers; certificates reload from disk without a restart.</dd>
+          <dt>Files</dt><dd>ETag, Last-Modified, 304, byte ranges, precompressed <code>.br</code> and <code>.gz</code>, <code>sendfile</code>.</dd>
           <dt>Forms</dt><dd>urlencoded and multipart bodies parsed in place, no allocation.</dd>
           <dt>WebSocket</dt><dd>RFC 6455 on the same workers, topics published across workers.</dd>
+          <dt>Streaming</dt><dd><code>c.stream</code> and Server-Sent Events over HTTP/1.1 and HTTP/2.</dd>
+          <dt>Client</dt><dd><code>c.fetch</code> calls another HTTP service from a handler without holding the worker.</dd>
+          <dt>Templates</dt><dd><code>c.render</code>: Mustache syntax, parsed once, HTML-escaped.</dd>
           <dt>Tests</dt><dd><code>app.handle_raw(raw)</code> serves a request in-process, no socket.</dd>
         </dl>
       </section>
 
+      <section class="section" aria-labelledby="ws">
+        <div class="section-text">
+          <h2 id="ws">WebSocket on the same workers</h2>
+          <p>After the <code>101</code> the connection reads frames instead of requests, on the epoll worker that owns it. A message that arrived in one frame is a view into the read buffer, unmasked in place, so an echo allocates nothing.</p>
+          <p>Topics span the workers: <code>s.subscribe(topic)</code> and <code>s.publish(topic, text)</code> reach every subscriber on every worker. Not supported yet: <code>permessage-deflate</code> and WebSocket over HTTP/2.</p>
+        </div>
+        <pre><code>mut app := viltrum.new()
+app.ws('/ws', viltrum.WsHandler{
+	on_message: fn (mut s viltrum.Ws, m viltrum.WsMessage) {
+		if m.binary {
+			s.send_binary(m.data)
+		} else {
+			s.send_text(m.text())
+		&#125;
+	&#125;
+})
+app.listen('127.0.0.1:8084')!</code></pre>
+      </section>
+
+      <section class="section" aria-labelledby="tests">
+        <div class="section-text">
+          <h2 id="tests">Tested without a socket</h2>
+          <p><code>app.handle_raw(raw)</code> runs a raw request through the parser, routes, middleware and handler, and returns the bytes that would go on the wire. It works on Linux, macOS and Windows, where serving does not.</p>
+          <p>Build with <code>-d viltrum_debug</code> and request bytes are overwritten after each request, so a view kept past the handler shows up as garbage in a test. This template's own tests run this way.</p>
+        </div>
+        <pre><code>fn test_items_need_a_token() {
+	app := build_app()
+	res := app.handle_raw('GET /api/v1/items/7 HTTP/1.1\r\nHost: x\r\n\r\n')!
+	assert res.starts_with('HTTP/1.1 401 ')
+
+	ok := app.handle_raw('GET /api/v1/items/7 HTTP/1.1\r\nHost: x\r\n' +
+		'Authorization: Bearer t\r\n\r\n')!
+	assert ok.starts_with('HTTP/1.1 200 ')
+}</code></pre>
+      </section>
+
+      <section class="section" aria-labelledby="deploy">
+        <div class="section-text">
+          <h2 id="deploy">Behind a proxy, under a supervisor</h2>
+          <p>Viltrum serves TLS 1.3, HTTP/2 and HTTP/3 itself with <code>app.serve</code>, or speaks cleartext HTTP/1.1 on loopback while Caddy or nginx holds the edge.</p>
+          <p>V cannot catch panics: a panic exits the process, and <code>recover</code> only answers 500 for a handler that wrote nothing. Run the binary under a supervisor. This demo runs under systemd behind nginx, with two workers and a 256 MB cap.</p>
+        </div>
+        <pre><code># /etc/systemd/system/app.service
+[Service]
+ExecStart=/opt/app/server
+Environment=VILTRUM_ADDR=127.0.0.1:8080
+Environment=VILTRUM_WORKERS=2
+Restart=always
+MemoryMax=256M
+
+# Caddyfile
+example.com {
+	reverse_proxy 127.0.0.1:8080
+}</code></pre>
+      </section>
+
       <section class="section" aria-labelledby="demo">
         <div class="section-text">
-          <h2 id="demo">This demo is the starter.</h2>
+          <h2 id="demo">This demo is the starter</h2>
           <p>The page you are reading, the dashboard behind the sign-in and the JSON API are one V binary built from <a href="https://github.com/Tuntii/full-stack-viltrum-template">full-stack-viltrum-template</a>: server-rendered pages with <code>&#36;tmpl</code>, a cookie session, and an in-memory store.</p>
           <p>The API takes the same cookie or a Bearer token.</p>
         </div>
@@ -130,8 +267,9 @@ curl -s -X POST @{origin}/api/v1/login/access-token \
     <span>MIT licensed. Built for <a href="https://vlang.io">V</a>.</span>
     <a href="https://github.com/Tuntii/viltrum/tree/main/docs">Docs</a>
     <a href="https://github.com/Tuntii/viltrum">Source</a>
-    <a href="https://http-arena.com/">HttpArena results</a>
+    <a href="/fast/">Every commit, measured</a>
+    <a href="https://http-arena.com/frameworks/viltrum/">HttpArena results</a>
   </footer>
-  <script src="/static/live.js?v=5" defer></script>
+  <script src="/static/live.js?v=6" defer></script>
 </body>
 </html>

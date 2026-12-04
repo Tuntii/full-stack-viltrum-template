@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "static/style.css"
+        ],
+        "createdAt": "2026-10-31T21:03:14.371Z",
+        "reason": "Claude, from DESIGN.md: .stops border-left is the 6px transit line, the page's documented signature, not a card accent"
+      }
+    ]
+  }
+}

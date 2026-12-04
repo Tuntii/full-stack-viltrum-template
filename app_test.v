@@ -198,6 +198,21 @@ fn test_request_log_hides_ids_and_probes() {
 	assert !body.contains('"route":"/api/v1/stats"')
 }
 
+fn test_durations_switch_to_ms_at_a_millisecond() {
+	assert fmt_us(47) == '47 µs'
+	assert fmt_us(999) == '999 µs'
+	assert fmt_us(1000) == '1.0 ms'
+	assert fmt_us(4143) == '4.1 ms'
+}
+
+// $tmpl turns a line holding only `}` into `</div>`; code samples write it as &#125;.
+fn test_landing_code_samples_stay_whole() {
+	body := body_of(get(demo_app(), '/', ''))
+	for block in body.split('<pre>')[1..] {
+		assert !block.all_before('</pre>').contains('</div>'), block.all_before('</pre>')
+	}
+}
+
 fn test_session_cookie_attributes() {
 	app := demo_app()
 	login := send(app, 'POST', '/login', '', 'application/x-www-form-urlencoded',
