@@ -8,7 +8,7 @@ module main
 //   routes_web  — browser (SSR + cookie)
 //   routes_api  — JSON /api/v1 (bearer or cookie)
 //   templates/  — V $tmpl HTML
-//   static/     — CSS only
+//   static/     — CSS, logos, the share card
 import os
 import time
 import viltrum
@@ -53,6 +53,10 @@ fn new_app(shared store Store) &viltrum.App {
 		}
 	})
 	app.static_files('/static', static_dir, max_age: 3600)
+	// The blog's built pages (github.com/Tuntii/viltrum-site), when a directory is given.
+	if blog_dir := os.getenv_opt('VILTRUM_BLOG_DIR') {
+		app.static_files('/blog', blog_dir, max_age: 300)
+	}
 	register_web(mut app, shared store, hits, shared reqlog)
 	mut api := app.group('/api/v1')
 	register_api(mut api, shared store, hits, shared reqlog)

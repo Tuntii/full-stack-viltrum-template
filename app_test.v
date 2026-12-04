@@ -2,6 +2,7 @@ module main
 
 // End-to-end tests through the real routes and middleware, without a socket:
 // App.handle_raw serves one raw request in-process, on any platform.
+import os
 import viltrum
 
 fn demo_app() &viltrum.App {
@@ -211,6 +212,23 @@ fn test_landing_code_samples_stay_whole() {
 	for block in body.split('<pre>')[1..] {
 		assert !block.all_before('</pre>').contains('</div>'), block.all_before('</pre>')
 	}
+}
+
+fn test_blog_is_served_from_its_directory() {
+	dir := os.join_path(os.temp_dir(), 'viltrum-blog-test-${os.getpid()}')
+	os.mkdir_all(os.join_path(dir, 'first-post'))!
+	defer {
+		os.rmdir_all(dir) or {}
+		os.unsetenv('VILTRUM_BLOG_DIR')
+	}
+	os.write_file(os.join_path(dir, 'index.html'), '<h1>Blog</h1>')!
+	os.write_file(os.join_path(dir, 'first-post', 'index.html'), '<h1>First</h1>')!
+	assert status_of(get(demo_app(), '/blog/', '')) == 404 // no directory given
+	os.setenv('VILTRUM_BLOG_DIR', dir, true)
+	app := demo_app()
+	assert body_of(get(app, '/blog/', '')) == '<h1>Blog</h1>'
+	assert body_of(get(app, '/blog/first-post/', '')) == '<h1>First</h1>'
+	assert header_of(get(app, '/blog/first-post', ''), 'Location') == '/blog/first-post/'
 }
 
 fn test_session_cookie_attributes() {
