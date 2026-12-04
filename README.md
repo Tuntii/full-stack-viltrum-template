@@ -1,6 +1,6 @@
 # Full Stack Viltrum Template
 
-Clean teaching app on [Viltrum](https://github.com/Tuntii/viltrum) **≥ 1.6.0**, the zero-allocation 1.x core
+Clean teaching app on [Viltrum](https://github.com/Tuntii/viltrum) **≥ 2.0**, the zero-allocation core
 (`Ctx` handlers, `c.json` with structs, `c.html`, `c.redirect`, `c.form_value`, cookies, `app.static_files`):
 
 - **Landing page** — `/` introduces Viltrum, with live facts read from the running process  
@@ -96,7 +96,7 @@ request JSON is read with V's `json` module.
 
 ### Request strings are views
 
-In Viltrum 1.x, what a handler reads from the request (`c.form_value`, `c.header`, `c.param`, `c.body`) points
+In Viltrum, what a handler reads from the request (`c.form_value`, `c.header`, `c.param`, `c.body`) points
 into the connection's buffer and is only valid until the handler returns. `store.v` clones every string it
 keeps; do the same wherever request data outlives the handler.
 

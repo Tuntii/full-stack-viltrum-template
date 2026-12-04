@@ -434,6 +434,120 @@ textarea:focus-visible {
   font-size: 0.9375rem;
 }
 
+/* HttpArena places: a row of signs, the place big and the board under it. */
+.ranks {
+  display: grid;
+  gap: 0.625rem;
+  max-width: 44rem;
+}
+
+.ranks-head {
+  color: var(--mute);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.ranks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.ranks-list li + li {
+  border-left: 1px solid var(--line);
+}
+
+.ranks-list a {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  height: 100%;
+  padding: 0.625rem 0.875rem 0.75rem;
+  text-decoration: none;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--mute);
+}
+
+.ranks-list a:hover b,
+.ranks-list a:focus-visible b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.ranks-list b {
+  font-family: var(--display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.ranks-more {
+  justify-self: start;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.ranks-more::after {
+  content: " \2192";
+}
+
+@media (max-width: 640px) {
+  .ranks-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ranks-list li + li {
+    border-left: 0;
+  }
+
+  .ranks-list li:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .ranks-list li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .ranks-list li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The star link: the one outlined plate in the band. */
+.band-nav a.star {
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--paper);
+  border-radius: var(--radius-sm);
+}
+
+.band-nav a.star:hover,
+.band-nav a.star:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* The band's links hide on phones (760px); the star moves into the hero. */
+.star-plate {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .actions .plate.star-plate {
+    display: inline-flex;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+}
+
 /* The line: a request's trip, five stops on one black rule. */
 .route {
   padding: 0 var(--gutter) clamp(1.75rem, 4vh, 2.75rem);
