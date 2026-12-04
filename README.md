@@ -6,13 +6,23 @@ Clean teaching app on [Viltrum](https://github.com/Tuntii/viltrum) **≥ 2.0**, 
 - **Landing page** — `/` introduces Viltrum, with live facts read from the running process  
 - **Admin dashboard** — server-rendered HTML (`$tmpl`) + session cookie, black-and-white like the logo  
 - **JSON API** — `/api/v1` (Bearer token **or** same cookie)  
-- **In-memory store** — no ORM, no Docker, no React build  
+- **In-memory store** — no ORM, no React build  
 
 Inspired by [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template). **Not a port.**
 
 ---
 
-## Run
+## Run it in one line (any OS with Docker)
+
+```bash
+docker run --rm -p 8080:8080 ghcr.io/tuntii/full-stack-viltrum-template
+```
+
+Open http://localhost:8080 and sign in as `admin@example.com` / `changethis`. The image is built from this
+repository's `Dockerfile` (V 0.5.2, Viltrum 2.0.3) on every push to `main`; `docker build -t viltrum-demo .`
+builds it locally, tests included.
+
+## Run from source
 
 ```bash
 git clone https://github.com/Tuntii/full-stack-viltrum-template.git
@@ -22,8 +32,9 @@ v run .
 v test .                # end-to-end tests through handle_raw, no socket
 ```
 
-Serving needs Linux (Viltrum's engine is epoll): on Windows use WSL2, on macOS a Linux VM or container.
-`v test .` runs anywhere.
+Serving needs Linux (Viltrum's engine is epoll): on Windows and macOS run the container above, or use WSL2 or a
+Linux VM. `v test .` runs anywhere. Use V 0.5.2: V's master has removed the `json` module this template
+still imports.
 
 | | |
 |--|--|

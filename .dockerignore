@@ -1,0 +1,4 @@
+.git
+.impeccable
+*.md
+!README.md
