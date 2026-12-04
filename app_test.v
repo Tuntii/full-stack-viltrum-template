@@ -212,3 +212,12 @@ fn test_landing_code_samples_stay_whole() {
 		assert !block.all_before('</pre>').contains('</div>'), block.all_before('</pre>')
 	}
 }
+
+fn test_session_cookie_attributes() {
+	app := demo_app()
+	login := send(app, 'POST', '/login', '', 'application/x-www-form-urlencoded',
+		'email=admin%40example.com&password=changethis')
+	cookie := header_of(login, 'Set-Cookie')
+	assert cookie.ends_with('; Path=/; Max-Age=604800; HttpOnly; SameSite=Lax')
+	assert header_of(login, 'Location') == '/items'
+}
