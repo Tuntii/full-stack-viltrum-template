@@ -113,7 +113,7 @@
       li.appendChild(cell('m', r.method));
       li.appendChild(cell('r', r.route));
       li.appendChild(cell('s', String(r.status)));
-      li.appendChild(cell('t', r.us + ' µs'));
+      li.appendChild(cell('t', r.us < 1000 ? r.us + ' µs' : (r.us / 1000).toFixed(1) + ' ms'));
       frag.appendChild(li);
       top = Math.max(top, r.seq);
     }

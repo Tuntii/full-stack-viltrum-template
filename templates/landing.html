@@ -6,7 +6,7 @@
   <title>Viltrum · HTTP framework for V</title>
   <meta name="description" content="Viltrum is an HTTP framework for V with its own HTTP/1.1 engine. This page and its demo dashboard are served by it." />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/static/style.css?v=5" />
+  <link rel="stylesheet" href="/static/style.css?v=7" />
 </head>
 <body>
   <header class="band">
@@ -21,7 +21,7 @@
     <div class="first">
       <section class="hero">
         <div class="hero-copy">
-          <h1>You write routes. Viltrum owns the wire.</h1>
+          <h1>You write routes. Viltrum owns the wire</h1>
           <p class="lede">An HTTP framework for V with its own HTTP/1.1 engine: one epoll worker per CPU, pipelining, no allocation per request inside the framework, and no third-party code underneath.</p>
           <div class="actions">
             @{hero_action}
@@ -71,7 +71,7 @@
     <div class="stops">
       <section class="section" aria-labelledby="one-file">
         <div class="section-text">
-          <h2 id="one-file">A server in one file.</h2>
+          <h2 id="one-file">A server in one file</h2>
           <p>Handlers get a <code>Ctx</code>: request views (<code>path</code>, <code>param</code>, <code>query_param</code>, <code>header</code>, <code>body</code>) and a response writer (<code>text</code>, <code>json</code>, <code>bytes</code>, <code>file</code>).</p>
           <p><strong>Request strings are views</strong> into the connection's buffer, valid until the handler returns. <code>.clone()</code> what you keep.</p>
         </div>
@@ -92,9 +92,34 @@ fn main() {
 }</code></pre>
       </section>
 
+      <section class="section" aria-labelledby="routes">
+        <div class="section-text">
+          <h2 id="routes">Routes in groups, middleware in a chain</h2>
+          <p>Patterns take <code>:param</code> and a trailing <code>*rest</code>. A group shares a prefix and its middleware; a route can add its own in front of the handler.</p>
+          <p>Middleware is a plain <code>fn (mut c Ctx)</code>: it calls <code>c.next()</code> to pass the request on, or answers instead. The core ships <code>recover</code>, <code>gzip</code>, <code>cors</code> and <code>logger</code>.</p>
+        </div>
+        <pre><code>fn need_token(mut c viltrum.Ctx) {
+	token := c.header('authorization') or { '' }
+	if token == '' {
+		c.text(401, 'token required\n')
+		return
+	&#125;
+	c.next()
+&#125;
+
+mut app := viltrum.new()
+app.use(viltrum.recover)
+app.use(viltrum.logger)
+
+mut api := app.group('/api/v1', viltrum.cors('*'), need_token)
+api.get('/items/:id', item)
+api.get('/files/*rest', file)
+app.get('/report', viltrum.gzip, report)</code></pre>
+      </section>
+
       <section class="section" aria-labelledby="core">
         <div class="section-text">
-          <h2 id="core">What the core does.</h2>
+          <h2 id="core">What the core does</h2>
           <p>Everything below is in the framework itself, written for it. Serving is Linux only (epoll); handlers build and test on Linux, macOS and Windows.</p>
           <p>Not in the 1.x core yet: the HTTP client, serving off Linux.</p>
         </div>
@@ -111,9 +136,65 @@ fn main() {
         </dl>
       </section>
 
+      <section class="section" aria-labelledby="ws">
+        <div class="section-text">
+          <h2 id="ws">WebSocket on the same workers</h2>
+          <p>After the <code>101</code> the connection reads frames instead of requests, on the epoll worker that owns it. A message that arrived in one frame is a view into the read buffer, unmasked in place, so an echo allocates nothing.</p>
+          <p>Topics span the workers: <code>s.subscribe(topic)</code> and <code>s.publish(topic, text)</code> reach every subscriber on every worker. Not supported yet: <code>permessage-deflate</code> and WebSocket over HTTP/2.</p>
+        </div>
+        <pre><code>mut app := viltrum.new()
+app.ws('/ws', viltrum.WsHandler{
+	on_message: fn (mut s viltrum.Ws, m viltrum.WsMessage) {
+		if m.binary {
+			s.send_binary(m.data)
+		} else {
+			s.send_text(m.text())
+		&#125;
+	&#125;
+})
+app.listen('127.0.0.1:8084')!</code></pre>
+      </section>
+
+      <section class="section" aria-labelledby="tests">
+        <div class="section-text">
+          <h2 id="tests">Tested without a socket</h2>
+          <p><code>app.handle_raw(raw)</code> runs a raw request through the parser, routes, middleware and handler, and returns the bytes that would go on the wire. It works on Linux, macOS and Windows, where serving does not.</p>
+          <p>Build with <code>-d viltrum_debug</code> and request bytes are overwritten after each request, so a view kept past the handler shows up as garbage in a test. This template's own tests run this way.</p>
+        </div>
+        <pre><code>fn test_items_need_a_token() {
+	app := build_app()
+	res := app.handle_raw('GET /api/v1/items/7 HTTP/1.1\r\nHost: x\r\n\r\n')!
+	assert res.starts_with('HTTP/1.1 401 ')
+
+	ok := app.handle_raw('GET /api/v1/items/7 HTTP/1.1\r\nHost: x\r\n' +
+		'Authorization: Bearer t\r\n\r\n')!
+	assert ok.starts_with('HTTP/1.1 200 ')
+}</code></pre>
+      </section>
+
+      <section class="section" aria-labelledby="deploy">
+        <div class="section-text">
+          <h2 id="deploy">Behind a proxy, under a supervisor</h2>
+          <p>Viltrum speaks cleartext HTTP/1.1 on loopback while Caddy or nginx holds TLS and HTTP/2 at the edge. Without a proxy it serves TLS 1.3 itself with <code>app.listen_tls</code>.</p>
+          <p>V cannot catch panics: a panic exits the process, and <code>recover</code> only answers 500 for a handler that wrote nothing. Run the binary under a supervisor. This demo runs under systemd behind nginx, with two workers and a 256 MB cap.</p>
+        </div>
+        <pre><code># /etc/systemd/system/app.service
+[Service]
+ExecStart=/opt/app/server
+Environment=VILTRUM_ADDR=127.0.0.1:8080
+Environment=VILTRUM_WORKERS=2
+Restart=always
+MemoryMax=256M
+
+# Caddyfile
+example.com {
+	reverse_proxy 127.0.0.1:8080
+}</code></pre>
+      </section>
+
       <section class="section" aria-labelledby="demo">
         <div class="section-text">
-          <h2 id="demo">This demo is the starter.</h2>
+          <h2 id="demo">This demo is the starter</h2>
           <p>The page you are reading, the dashboard behind the sign-in and the JSON API are one V binary built from <a href="https://github.com/Tuntii/full-stack-viltrum-template">full-stack-viltrum-template</a>: server-rendered pages with <code>&#36;tmpl</code>, a cookie session, and an in-memory store.</p>
           <p>The API takes the same cookie or a Bearer token.</p>
         </div>
@@ -132,6 +213,6 @@ curl -s -X POST @{origin}/api/v1/login/access-token \
     <a href="https://github.com/Tuntii/viltrum">Source</a>
     <a href="https://http-arena.com/">HttpArena results</a>
   </footer>
-  <script src="/static/live.js?v=5" defer></script>
+  <script src="/static/live.js?v=6" defer></script>
 </body>
 </html>

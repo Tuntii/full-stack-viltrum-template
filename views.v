@@ -83,9 +83,18 @@ fn render_recent_rows(rows []Served) string {
 	mut b := ''
 	for i := rows.len - 1; i >= 0; i-- {
 		r := rows[i]
-		b += '<li data-seq="${r.seq}"><span class="m">${html_escape(r.method)}</span><span class="r">${html_escape(r.route)}</span><span class="s">${r.status}</span><span class="t">${r.us} µs</span></li>'
+		b += '<li data-seq="${r.seq}"><span class="m">${html_escape(r.method)}</span><span class="r">${html_escape(r.route)}</span><span class="s">${r.status}</span><span class="t">${fmt_us(r.us)}</span></li>'
 	}
 	return b
+}
+
+// fmt_us prints a duration the way the line prints its round trip: µs under a
+// millisecond, ms with one decimal above. static/live.js does the same.
+fn fmt_us(us i64) string {
+	if us < 1000 {
+		return '${us} µs'
+	}
+	return '${f64(us) / 1000.0:.1f} ms'
 }
 
 fn render_users_rows(users []User) string {
