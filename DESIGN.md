@@ -283,7 +283,10 @@ A vertical path of stages (Client, Accept, Parse, Route, Handler, Write, Client)
 Values marked `data-live` refresh from `/api/v1/stats` every 5s while the tab is visible, and the uptime clock ticks between polls. The live pulse is a 0.5rem ink square that inverts once (0.9s, stepped) on each fresh reading. The request log lists the last requests newest first in a four-column grid (Method, Route in mono, Status, Time); a new row lands inverted for 1.2s, stepped. All animation is disabled under `prefers-reduced-motion`.
 
 ### Figure cards (rasters)
-The landing link card (`static/og.png`), the `/fast/chart.svg` chart card and the application notes' link cards are 1200x630 white cards with a 4px ink frame, a 3px rule under the "Viltrum" header line, a 2px rule over the foot line, ink and Secondary Ink text in Archivo Narrow, and a 4px ink line with an open end marker for data. They are drawn from code as SVG (`results.py chart_svg`, `viltrum-site/build.py og_svg`) and rasterized by ImageMagick on the build host with static Archivo and Archivo Narrow TTFs (400 to 700) cut from the same woff2 and installed in `/usr/local/share/fonts/archivo`. No image generation is used.
+The landing link card (`static/og.png`), the `/fast/chart.svg` chart card and the application notes' link cards are 1200x630 white cards with a 4px ink frame, a 3px rule under the "Viltrum" header line, a 2px rule over the foot line, ink and Secondary Ink text in Archivo Narrow, and a 4px ink line with an open end marker for data. They are drawn from code as SVG (`results.py chart_svg`, `viltrum-site/build.py og_svg`) and rasterized by ImageMagick on the build host with static Archivo and Archivo Narrow TTFs (400 to 700) cut from the same woff2 and installed in `/usr/local/share/fonts/archivo`.
+
+### Part models (signature)
+Two turning 3D models, asked for by the user on 2026-12-19: the package in the landing's title block (between the lede and the Evaluate box; after the Evaluate box on a phone) and Figure 3, the evaluation module, in Section 10. The meshes were generated with fal.ai (FLUX image, then TRELLIS mesh), slimmed by `scripts/slim_glb.py` (grayscale JPEG texture, 16-bit indices) into `static/models/*.glb`, and drawn by `static/part.js`, our own ~150-line WebGL2 viewer: flat shading from screen-space derivatives, the texture's lightness only, and an 8x8 Bayer threshold to ink (#111111) or paper. So the models obey the Two Inks Rule pixel by pixel. They sit in a 1px ink frame, turn slowly only while on screen (never under reduced motion), follow a drag, and load only near the viewport. Their captions say "illustration" and footnote (3) names how they were made; they are the only generated images on the set, and they never stand in for a reading.
 
 ## Do's and Don'ts
 
@@ -296,7 +299,7 @@ The landing link card (`static/og.png`), the `/fast/chart.svg` chart card and th
 - **Do** keep numbers tabular and right aligned, and keep prose at 68ch or less.
 - **Do** self-host every font and asset on the same origin.
 - **Do** draw icons as inline SVG in `currentColor`, and raster cards from code in the same two inks and type.
-- **Do** snap animated state changes (`steps(1, end)`) and turn all motion off under reduced motion.
+- **Do** snap animated state changes (`steps(1, end)`) and turn all motion off under reduced motion. The part models' slow turn is the one continuous motion, and it stops off screen and under reduced motion.
 
 ### Don't:
 - **Don't** introduce any hue, gradient or tinted surface, including in charts and link cards.
@@ -307,4 +310,4 @@ The landing link card (`static/og.png`), the `/fast/chart.svg` chart card and th
 - **Don't** use mono outside code, or Archivo Narrow for running prose.
 - **Don't** add a page number to the page foot.
 - **Don't** load fonts, scripts or images from a third-party host.
-- **Don't** print a figure that is not read from live data or a linked source.
+- **Don't** print a figure that is not read from live data or a linked source; the part models are the one exception, captioned as illustrations.

@@ -266,8 +266,8 @@ input:focus-visible { outline-offset: 0; }
 
 .title-block {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 25rem);
-  gap: 2rem 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 19rem) minmax(19rem, 25rem);
+  gap: 2rem;
   align-items: end;
   padding: 2.25rem 0 2rem;
 }
@@ -283,6 +283,17 @@ input:focus-visible { outline-offset: 0; }
 .eval .star-link { display: inline-flex; align-items: center; gap: 0.375rem; font: 500 0.9375rem/1 var(--narrow); }
 .eval .star-link svg { width: 1rem; height: 1rem; }
 .eval .note { margin: 0; font-size: 0.8125rem; color: var(--ink-2); }
+
+/* the package and the evaluation module: models in static/models, drawn in two inks by part.js */
+.part-fig { margin: 0; }
+.part-fig .cap { margin-bottom: 0.75rem; }
+.part-fig .fig-note { display: block; margin-top: 0.5rem; }
+.part-box { position: relative; aspect-ratio: 1; border: 1px solid var(--ink); }
+.part-box .off { position: absolute; inset: 0; display: grid; place-content: center; gap: 0.25rem; padding: 1rem; text-align: center; font-size: 0.8125rem; color: var(--ink-2); }
+canvas.part { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: var(--paper); visibility: hidden; touch-action: pan-y; cursor: grab; }
+canvas.part.on { visibility: visible; }
+canvas.part:active { cursor: grabbing; }
+.evm .part-box { aspect-ratio: 16 / 10; }
 
 .first {
   display: grid;
@@ -479,6 +490,8 @@ a.rail-link:hover { text-decoration: underline; text-decoration-thickness: 2px; 
 /* ---- Narrow screens ------------------------------------------------------ */
 
 @media (max-width: 1100px) {
+  .title-block { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .title-block > :first-child { grid-column: 1 / -1; }
   .first { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .first > section:nth-child(3) { padding-left: 0; border-left: 0; }
   .first > section:nth-child(n+3) { border-top: 1px solid var(--ink); }
@@ -490,6 +503,8 @@ a.rail-link:hover { text-decoration: underline; text-decoration-thickness: 2px; 
   .doc-nav { order: 3; width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)); padding: 0 calc(var(--gut) - 0.75rem); overflow-x: auto; scrollbar-width: none; }
   .title-block, .perf-intro { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; gap: 1.5rem; }
   .first { grid-template-columns: minmax(0, 1fr); }
+  .title-block .pkg { order: 1; }
+  .pkg .part-box { aspect-ratio: 4 / 3; }
   .doc-nav a { padding: 0 0.5rem; }
   .first > section, .first > section + section { padding: 0.875rem 0 1.25rem; border-left: 0; }
   .first > section + section { border-top: 1px solid var(--ink); }

@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Viltrum · HTTP framework for V</title>
-  <meta name="description" content="Viltrum is an HTTP framework for V with its own HTTP/1.1, HTTP/2, HTTP/3, WebSocket and TLS 1.3 engine. This page and its demo dashboard are served by it." />
+  <meta name="description" content="Viltrum is an HTTP framework for V with its own HTTP/1.1, HTTP/2, HTTP/3 and WebSocket engine, and Postgres and Redis clients on the same workers. This page and its demo dashboard are served by it." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Viltrum" />
   <meta property="og:title" content="Viltrum: an HTTP framework for V that owns the wire" />
-  <meta property="og:description" content="Its own HTTP/1.1, HTTP/2, HTTP/3, WebSocket and TLS 1.3 engine. One epoll worker per CPU, no allocation per request, no third-party code." />
+  <meta property="og:description" content="Its own HTTP/1.1, HTTP/2, HTTP/3 and WebSocket engine, Postgres and Redis on the same workers. One epoll worker per CPU, no allocation per request, no dependencies." />
   <meta property="og:url" content="https://v.rustapi.cloud/" />
   <meta property="og:image" content="https://v.rustapi.cloud/static/og.png?v=10" />
   <meta property="og:image:width" content="1200" />
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/static/fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/static/sheet.css?v=1" />
+  <link rel="stylesheet" href="/static/sheet.css?v=2" />
 </head>
 <body>
   @{head}
@@ -24,8 +24,15 @@
     <div class="title-block">
       <div>
         <h1><span class="part">Viltrum</span><span class="desc">HTTP framework for V<br />that owns the wire</span></h1>
-        <p class="lede">You write routes and handlers. Sockets, parsing, HTTP/1.1, HTTP/2, HTTP/3, WebSocket, TLS 1.3 and timeouts are Viltrum's own code, on one epoll worker per CPU, with no allocation per request and no third-party code underneath.</p>
+        <p class="lede">You write routes and handlers. Sockets, parsing, HTTP/1.1, HTTP/2, HTTP/3 with QUIC, WebSocket, timeouts and the Postgres and Redis protocols are Viltrum's own code, on one epoll worker per CPU, with no allocation per request. TLS runs on the mbedtls that ships with V, with the records in the kernel; <code>v.mod</code> lists no dependencies.</p>
       </div>
+      <figure class="part-fig pkg">
+        <div class="part-box">
+          <p class="off">The package turns with JavaScript and WebGL2. <a href="/static/models/package.glb">package.glb</a></p>
+          <canvas class="part" data-glb="/static/models/package.glb" role="img" aria-label="An integrated circuit package with gull-wing pins on four sides, drawn in black dots on white, turning slowly"></canvas>
+        </div>
+        <figcaption class="fig-note">Package, illustration<sup>(3)</sup>. Drag to turn it.</figcaption>
+      </figure>
       <div class="eval" id="evaluate">
         <p class="cap">Evaluate it</p>
         @{hero_action}
@@ -42,12 +49,13 @@
       <section aria-labelledby="s1">
         <h2 id="s1"><span class="n">1</span>Features</h2>
         <ul class="bul">
-          <li>Its own HTTP/1.1, HTTP/2, HTTP/3 (QUIC) and WebSocket engine, with TLS 1.3 in the same workers</li>
+          <li>Its own HTTP/1.1, HTTP/2, HTTP/3 (QUIC) and WebSocket engine; TLS 1.3 on the same workers, records in the kernel</li>
           <li>One SO_REUSEPORT epoll worker per CPU; pipelined responses leave in one write</li>
           <li>No allocation per request inside the framework</li>
           <li>No third-party code: no dependencies, none vendored</li>
           <li>gRPC unary calls, Server-Sent Events and streamed bodies</li>
-          <li><code>c.fetch</code> calls upstream services without holding the worker</li>
+          <li>Postgres, Redis and upstream HTTP from a handler without holding the worker: <code>c.db_query</code>, <code>c.redis</code>, <code>c.fetch</code></li>
+          <li>Typed input: <code>c.read_json(mut v)</code> fills a struct or answers 400 naming the field</li>
           <li>Every commit on main measured with callgrind (Section 9)</li>
         </ul>
       </section>
@@ -56,6 +64,7 @@
         <ul class="bul">
           <li>JSON APIs and back ends for web and mobile front ends</li>
           <li>Server-rendered sites, like this page</li>
+          <li>Back ends on Postgres and Redis, without libpq or a client library</li>
           <li>Gateways that fan out to upstream services</li>
           <li>WebSocket hubs and live feeds</li>
           <li>gRPC services over HTTP/2</li>
@@ -101,17 +110,28 @@
     <div class="tbl-wrap">
       <table class="tbl">
         <caption>Table 1. Place among HttpArena's Experimental frameworks<sup>(1)</sup></caption>
-        <thead><tr><th>Test</th><th class="num">Place</th><th>Board</th></tr></thead>
+        <thead><tr><th>Test</th><th class="num">Place</th><th class="num">Of</th><th>Board</th></tr></thead>
         <tbody>
-          <tr><td class="param">WebSocket</td><td class="num">1st</td><td><a href="https://http-arena.com/board/websocket/#type=experimental&amp;tuned=0">websocket</a></td></tr>
-          <tr><td class="param">Short-lived connections</td><td class="num">1st</td><td><a href="https://http-arena.com/board/short-lived/#type=experimental&amp;tuned=0">short-lived</a></td></tr>
-          <tr><td class="param">Latency at 10K requests/s</td><td class="num">1st</td><td><a href="https://http-arena.com/board/latency-10k/#type=experimental&amp;tuned=0">latency-10k</a></td></tr>
-          <tr><td class="param">HTTP/1.1</td><td class="num">2nd</td><td><a href="https://http-arena.com/#type=experimental&amp;tuned=0">http1</a></td></tr>
-          <tr><td class="param">HTTP/2</td><td class="num">2nd</td><td><a href="https://http-arena.com/board/http2/#type=experimental&amp;tuned=0">http2</a></td></tr>
+          <tr><td class="param">WebSocket composite</td><td class="num">1</td><td class="num">26</td><td><a href="https://http-arena.com/board/websocket/#type=experimental&amp;tuned=0">websocket</a></td></tr>
+          <tr><td class="param">Short-lived connections</td><td class="num">1</td><td class="num">36</td><td><a href="https://http-arena.com/board/short-lived/#type=experimental&amp;tuned=0">short-lived</a></td></tr>
+          <tr><td class="param">Latency at 10K requests/s</td><td class="num">1</td><td class="num">34</td><td><a href="https://http-arena.com/board/latency-10k/#type=experimental&amp;tuned=0">latency-10k</a></td></tr>
+          <tr><td class="param">WebSocket echo, pipelined</td><td class="num">1</td><td class="num">26</td><td><a href="https://http-arena.com/board/echo-ws-pipeline/#type=experimental&amp;tuned=0">echo-ws-pipeline</a></td></tr>
+          <tr><td class="param">WebSocket echo, short-lived</td><td class="num">1</td><td class="num">24</td><td><a href="https://http-arena.com/board/echo-ws-limited/#type=experimental&amp;tuned=0">echo-ws-limited</a></td></tr>
+          <tr><td class="param">HTTP/1.1 composite</td><td class="num">2</td><td class="num">36</td><td><a href="https://http-arena.com/#type=experimental&amp;tuned=0">http1</a></td></tr>
+          <tr><td class="param">HTTP/2 composite</td><td class="num">2</td><td class="num">21</td><td><a href="https://http-arena.com/board/http2/#type=experimental&amp;tuned=0">http2</a></td></tr>
+          <tr><td class="param">HTTP/2 static files</td><td class="num">2</td><td class="num">20</td><td><a href="https://http-arena.com/board/static-h2/#type=experimental&amp;tuned=0">static-h2</a></td></tr>
+          <tr><td class="param">WebSocket echo</td><td class="num">2</td><td class="num">26</td><td><a href="https://http-arena.com/board/echo-ws/#type=experimental&amp;tuned=0">echo-ws</a></td></tr>
+          <tr><td class="param">JSON over TLS</td><td class="num">2</td><td class="num">33</td><td><a href="https://http-arena.com/board/json-tls/#type=experimental&amp;tuned=0">json-tls</a></td></tr>
+          <tr><td class="param">Async (<code>/delay</code>)</td><td class="num">3</td><td class="num">32</td><td><a href="https://http-arena.com/board/async/#type=experimental&amp;tuned=0">async</a></td></tr>
+          <tr><td class="param">1M connections</td><td class="num">3</td><td class="num">11</td><td><a href="https://http-arena.com/board/connections-1m/#type=experimental&amp;tuned=0">connections-1m</a></td></tr>
+          <tr><td class="param">HTTP/2 baseline, over TLS</td><td class="num">3</td><td class="num">20</td><td><a href="https://http-arena.com/board/baseline-h2/#type=experimental&amp;tuned=0">baseline-h2</a></td></tr>
+          <tr><td class="param">HTTP/2 baseline, cleartext (h2c)</td><td class="num">3</td><td class="num">21</td><td><a href="https://http-arena.com/board/baseline-h2c/#type=experimental&amp;tuned=0">baseline-h2c</a></td></tr>
+          <tr><td class="param">JSON over h2c</td><td class="num">3</td><td class="num">21</td><td><a href="https://http-arena.com/board/json-h2c/#type=experimental&amp;tuned=0">json-h2c</a></td></tr>
+          <tr><td class="param">JSON, gzip</td><td class="num">3</td><td class="num">33</td><td><a href="https://http-arena.com/board/json-compressed/#type=experimental&amp;tuned=0">json-compressed</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="fn"><sup>(1)</sup> <a href="https://http-arena.com/frameworks/viltrum/">HttpArena</a>, Experimental category, untuned, December 2026. The default leaderboard shows another category; each board link opens this one.</p>
+    <p class="fn"><sup>(1)</sup> <a href="https://http-arena.com/frameworks/viltrum/">HttpArena</a>, Experimental category, untuned, December 2026: every board where Viltrum places in the first three. Latency boards score CPU per request and latency at a fixed rate, so their places do not follow the req/s order. The default leaderboard shows another category; each board link opens this one.</p>
 
     <h2 class="sec-h" id="electrical"><span class="n">5</span>Electrical characteristics</h2>
     <div class="two">
@@ -145,6 +165,7 @@
       <div class="prose">
         <h3 class="sub-h"><span class="n">6.1</span>A server in one file</h3>
         <p>Handlers get a <code>Ctx</code>: request views (<code>path</code>, <code>param</code>, <code>query_param</code>, <code>header</code>, <code>body</code>) and a response writer (<code>text</code>, <code>json</code>, <code>bytes</code>, <code>file</code>).</p>
+        <p><code>c.read_json(mut v)</code>, <code>read_query</code>, <code>read_form</code> and <code>read_params</code> fill a struct, or answer 400 naming the field that did not fit.</p>
         <p><strong>Request strings are views</strong> into the connection's buffer, valid until the handler returns. <code>.clone()</code> what you keep.</p>
       </div>
       <figure class="listing">
@@ -268,6 +289,41 @@ app.listen('127.0.0.1:8084')!</code></pre>
       </figure>
     </div>
 
+    <div class="pair">
+      <div class="prose">
+        <h3 class="sub-h"><span class="n">6.6</span>Postgres and Redis on the workers</h3>
+        <p>A handler binds its parameters, calls <code>c.db_query</code> and returns. The worker goes on serving its other connections; the callback answers on the same worker when the rows come in. Each worker pipelines its queries on a few connections, and once the pool is warm a query allocates nothing.</p>
+        <p>The Postgres and Redis protocols are Viltrum's own code: no libpq, nothing to install. Values are bound, never spliced into the SQL. <code>c.redis(db, cb, arg)</code> works the same way over RESP.</p>
+      </div>
+      <figure class="listing">
+        <figcaption class="cap">Example 6. A query that does not hold the worker</figcaption>
+        <pre><code>db := app.postgres('postgres://app:secret&#64;127.0.0.1/shop', viltrum.PgOptions{&#125;)!
+by_price := app.prepare(db, 'SELECT id, name, price FROM items
+	WHERE price BETWEEN &#36;1 AND &#36;2 LIMIT 20')!
+
+app.get('/items', fn [by_price] (mut c viltrum.Ctx) {
+	c.bind_int(c.query_int('min') or { 0 &#125;)
+	c.bind_int(c.query_int('max') or { 100 &#125;)
+	c.db_query(by_price, on_items, 0)
+&#125;)
+
+fn on_items(mut c viltrum.Ctx, arg u64) {
+	mut r := c.queried()
+	if r.err != .none {
+		c.text(503, 'database: &#36;{r.err&#125;')
+		return
+	&#125;
+	mut items := []Item{cap: int(r.affected)&#125;
+	for r.next() {
+		mut it := Item{&#125;
+		r.decode(mut it)
+		items &lt;&lt; it
+	&#125;
+	c.json(200, items)
+&#125;</code></pre>
+      </figure>
+    </div>
+
     <h2 class="sec-h" id="summary"><span class="n">7</span>Feature summary</h2>
     <div class="tbl-wrap">
       <table class="tbl">
@@ -281,11 +337,15 @@ app.listen('127.0.0.1:8084')!</code></pre>
           <tr><td class="param">Engine</td><td>Backpressure, read, idle and write timeouts, <code>max_conns</code>, graceful shutdown on SIGINT and SIGTERM.</td></tr>
           <tr><td class="param">Routing</td><td>Parameters, trailing wildcards, groups, global and per-route middleware.</td></tr>
           <tr><td class="param">JSON</td><td><code>c.json(200, value)</code> with a compile-time encoder, no reflection.</td></tr>
-          <tr><td class="param">TLS</td><td>TLS 1.3 records and handshake on the same workers; certificates reload from disk without a restart.</td></tr>
+          <tr><td class="param">TLS</td><td>TLS 1.3 on the same workers: mbedtls, which ships with V, for the handshake, records in the kernel (kTLS); certificates reload from disk without a restart. QUIC's TLS 1.3 handshake is Viltrum's own.</td></tr>
           <tr><td class="param">Files</td><td>ETag, Last-Modified, 304, byte ranges, precompressed <code>.br</code> and <code>.gz</code>, <code>sendfile</code>.</td></tr>
           <tr><td class="param">Forms</td><td>urlencoded and multipart bodies parsed in place, no allocation.</td></tr>
           <tr><td class="param">WebSocket</td><td>RFC 6455 on the same workers, topics published across workers.</td></tr>
           <tr><td class="param">Streaming</td><td><code>c.stream</code> and Server-Sent Events over HTTP/1.1 and HTTP/2.</td></tr>
+          <tr><td class="param">Typed input</td><td><code>c.read_json(mut v)</code>, <code>read_query</code>, <code>read_form</code>, <code>read_params</code>: a struct, or 400 naming the field.</td></tr>
+          <tr><td class="param">Deferred</td><td><code>c.after(ms, cb, arg)</code> answers later from a per-worker timer, without holding a thread.</td></tr>
+          <tr><td class="param">Postgres</td><td><code>c.db_query</code>: the protocol on the workers, no libpq; pipelined, bound parameters, rows read in place.</td></tr>
+          <tr><td class="param">Redis</td><td><code>c.redis</code>: RESP on the same per-worker pools, commands pipelined, replies read in place.</td></tr>
           <tr><td class="param">Client</td><td><code>c.fetch</code> calls another HTTP service from a handler without holding the worker.</td></tr>
           <tr><td class="param">Templates</td><td><code>c.render</code>: Mustache syntax, parsed once, HTML-escaped.</td></tr>
           <tr><td class="param">Tests</td><td><code>app.handle_raw(raw)</code> serves a request in-process, no socket.</td></tr>
@@ -303,7 +363,7 @@ app.listen('127.0.0.1:8084')!</code></pre>
         <p>V cannot catch panics: a panic exits the process, and <code>recover</code> only answers 500 for a handler that wrote nothing. Run the binary under a supervisor. This demo runs under systemd behind nginx, with two workers and a 256 MB cap.</p>
       </div>
       <figure class="listing">
-        <figcaption class="cap">Example 6. systemd unit and Caddyfile</figcaption>
+        <figcaption class="cap">Example 7. systemd unit and Caddyfile</figcaption>
         <pre><code># /etc/systemd/system/app.service
 [Service]
 ExecStart=/opt/app/server
@@ -326,7 +386,7 @@ example.com {
         <p>On any OS with Docker: <code>docker run --rm -p 8080:8080 ghcr.io/tuntii/full-stack-viltrum-template</code></p>
       </div>
       <figure class="listing">
-        <figcaption class="cap">Example 7. This server's API</figcaption>
+        <figcaption class="cap">Example 8. This server's API</figcaption>
         <pre><code>curl -s @{origin}/api/v1/health
 {"status":"ok"}
 
@@ -346,8 +406,37 @@ curl -s -X POST @{origin}/api/v1/login/access-token \
         <a href="/fast/"><img src="/fast/chart.svg" alt="Instructions per request for every measured commit on main; the full table is on the performance page." width="1200" height="630" loading="lazy" /></a>
       </figure>
     </div>
+
+    <h2 class="sec-h" id="packaging"><span class="n">10</span>Mechanical, packaging and orderable information</h2>
+    <div class="pair">
+      <div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption>Table 5. Orderable information</caption>
+            <thead><tr><th>Part</th><th>Package</th><th>Order with</th></tr></thead>
+            <tbody>
+              <tr><td class="param">Viltrum @{facts.version}</td><td>V module, source</td><td><code>v install Tuntii.Viltrum</code></td></tr>
+              <tr><td class="param">Viltrum, main</td><td>Git tree</td><td><code>git clone https://github.com/Tuntii/viltrum</code></td></tr>
+              <tr><td class="param">Evaluation module</td><td>Container image</td><td><code>docker run --rm -p 8080:8080 ghcr.io/tuntii/full-stack-viltrum-template</code></td></tr>
+              <tr><td class="param">Evaluation module</td><td>Git tree</td><td><a href="https://github.com/Tuntii/full-stack-viltrum-template">full-stack-viltrum-template</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fn">Every part is free, MIT licensed, and ships the same day: no minimum order, no lead time.</p>
+        <p class="fn"><sup>(3)</sup> The package and Figure 3 are illustrations, not photographs of anything Viltrum ships. The models were generated with fal.ai (FLUX for the picture, TRELLIS for the mesh) and are drawn in two inks by <a href="/static/part.js">part.js</a> on WebGL2, without a library.</p>
+      </div>
+      <figure class="part-fig evm">
+        <figcaption class="cap">Figure 3. Evaluation module: this server, as a board<sup>(3)</sup></figcaption>
+        <div class="part-box">
+          <p class="off">The board turns with JavaScript and WebGL2. <a href="/static/models/evm.glb">evm.glb</a></p>
+          <canvas class="part" data-glb="/static/models/evm.glb" data-yaw="-0.5" role="img" aria-label="A small circuit board with a chip in the middle, an Ethernet jack, a USB connector and a pin header, drawn in black dots on white, turning slowly"></canvas>
+        </div>
+        <p class="fig-note">Drag to turn it.</p>
+      </figure>
+    </div>
   </main>
   @{foot}
   <script src="/static/live.js?v=7" defer></script>
+  <script src="/static/part.js?v=1" defer></script>
 </body>
 </html>
