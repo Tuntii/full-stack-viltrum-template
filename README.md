@@ -19,7 +19,7 @@ docker run --rm -p 8080:8080 ghcr.io/tuntii/full-stack-viltrum-template
 ```
 
 Open http://localhost:8080 and sign in as `admin@example.com` / `changethis`. The image is built from this
-repository's `Dockerfile` (V 0.5.2, Viltrum 2.0.3) on every push to `main`; `docker build -t viltrum-demo .`
+repository's `Dockerfile` (V 0.5.2, Viltrum 2.12.0) on every push to `main`; `docker build -t viltrum-demo .`
 builds it locally, tests included.
 
 ## Run from source
