@@ -141,18 +141,19 @@ fn test_landing() {
 	page := get(app, '/', 'X-Forwarded-Proto: https\r\n')
 	assert status_of(page) == 200
 	body := body_of(page)
-	assert body.contains('HTTP framework for V<br />that owns the wire')
+	assert body.contains('The HTTP framework for V that owns the wire')
+	assert body.contains('id="seg"') && body.contains('id="classification"')
 	// the one-click demo sign-in and the live process facts
 	assert body.contains('name="email" value="admin@example.com"')
 	assert body.contains('1 item, 1 user')
 	assert body.contains('curl -s https://x/api/v1/health')
-	assert !body.contains('class="btn" href="/items"')
+	assert !body.contains('class="link-btn" href="/items"')
 	// signed in, the landing links to the dashboard instead
 	login := send(app, 'POST', '/login', '', 'application/x-www-form-urlencoded',
 		'email=admin%40example.com&password=changethis')
 	jar := 'Cookie: ${header_of(login, 'Set-Cookie').all_before(';')}\r\n'
 	signed_in := body_of(get(app, '/', jar))
-	assert signed_in.contains('class="btn" href="/items"') && !signed_in.contains('name="password"')
+	assert signed_in.contains('class="link-btn" href="/items"') && !signed_in.contains('name="password"')
 }
 
 fn test_login_is_the_locked_dashboard() {

@@ -1,313 +1,307 @@
 ---
-name: Viltrum datasheet set
-description: v.rustapi.cloud documents Viltrum as a part, a component datasheet set in black print on white paper.
+name: Viltrum Live Timing
+description: v.rustapi.cloud as a motorsport timing screen in Night Halftone; the visitor's own request is the lap.
 colors:
-  ink: "#111111"
-  ink-secondary: "#4a4a4a"
-  paper: "#ffffff"
-  shade: "#ececec"
-  hairline: "#c4c4c4"
+  ground: "#08090c"
+  row: "#0f1218"
+  row-raised: "#151a23"
+  panel: "#10141c"
+  ice: "#d9fbff"
+  ice-dim: "#9ab8c4"
+  sky: "#47c6ff"
+  electric-blue: "#1f3fff"
+  electric-blue-hi: "#3553ff"
+  electric-blue-disabled: "#18288f"
+  rule: "#1f2e40"
+  divider: "#1a212d"
+  bar-rule: "#23354c"
+  rail: "#1a2431"
+  live-wash: "#13263c"
+  muted: "#5d7480"
+  unlit: "rgba(217, 251, 255, 0.022)"
 typography:
   display:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 7.2vw, 6rem)"
-    fontWeight: 600
-    lineHeight: 0.88
-    letterSpacing: "-0.03em"
-  headline:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 5vw, 4rem)"
-    fontWeight: 600
-    lineHeight: 0.95
-    letterSpacing: "-0.025em"
-  description:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.375rem, 2.3vw, 2rem)"
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "calc(109 * 100vw / 2752)"
     fontWeight: 500
-    lineHeight: 1.15
+    lineHeight: 0.78
+    letterSpacing: "0.005em"
+  lap-unit:
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "calc(150 * 100vw / 2752)"
+    fontWeight: 700
+    lineHeight: 0.74
+  headline:
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "calc(58 * 100vw / 2752)"
+    fontWeight: 500
+    lineHeight: 1
+  headline-page:
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 3.25rem)"
+    fontWeight: 600
+    lineHeight: 1
   title:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-0.01em"
-  subtitle:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 600
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "calc(44 * 100vw / 2752)"
+    fontWeight: 500
     lineHeight: 1.1
   body:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "calc(32 * 100vw / 2752)"
     fontWeight: 400
     lineHeight: 1.55
-  table:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.4
     fontFeature: "tnum"
-  caption:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1.3
+  body-article:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.7
   label:
-    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, Archivo, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "calc(28 * 100vw / 2752)"
+    fontWeight: 500
+    lineHeight: 1
+  label-page:
+    fontFamily: "Archivo Narrow, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
     lineHeight: 1.25
-  footnote:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.8125rem"
+  mono:
+    fontFamily: "ui-monospace, Cascadia Mono, SFMono-Regular, Menlo, Consolas, monospace"
+    fontSize: "0.92em"
     fontWeight: 400
-    lineHeight: 1.45
-  code:
-    fontFamily: "ui-monospace, Cascadia Mono, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.55
 rounded:
-  none: "0px"
+  square: "0px"
+  badge: "2px"
+  control: "3px"
+  panel-page: "4px"
+  control-overview: "calc(4 * 100vw / 2752)"
+  panel: "calc(6 * 100vw / 2752)"
+  round: "50%"
 spacing:
-  gutter: "clamp(1rem, 3vw, 2.5rem)"
-  page: "86rem"
-  measure: "68ch"
-  cell: "0.5rem 0.75rem"
-  sm: "0.75rem"
-  md: "1.5rem"
-  lg: "2.5rem"
-  section: "3.5rem"
+  cpx-22: "calc(22 * 100vw / 2752)"
+  cpx-28: "calc(28 * 100vw / 2752)"
+  cpx-66: "calc(66 * 100vw / 2752)"
+  cpx-80: "calc(80 * 100vw / 2752)"
+  cpx-110: "calc(110 * 100vw / 2752)"
+  cpx-140: "calc(140 * 100vw / 2752)"
+  rem-075: "0.75rem"
+  rem-1: "1rem"
+  rem-150: "1.5rem"
+  rem-2: "2rem"
+  rem-3: "3rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.none}"
+  button-run:
+    backgroundColor: "{colors.electric-blue}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.control-overview}"
+    width: "calc(630 * 100vw / 2752)"
+    height: "calc(100 * 100vw / 2752)"
+  button-run-hover:
+    backgroundColor: "{colors.electric-blue-hi}"
+  button-run-busy:
+    backgroundColor: "{colors.electric-blue-disabled}"
+  button:
+    backgroundColor: "{colors.electric-blue}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.control}"
     padding: "0 1.125rem"
     height: "2.75rem"
-  button-primary-hover:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+  button-hover:
+    backgroundColor: "{colors.electric-blue-hi}"
   button-quiet:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    backgroundColor: "transparent"
+    textColor: "{colors.sky}"
+    rounded: "{rounded.control}"
     padding: "0 1.125rem"
     height: "2.75rem"
   button-quiet-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  button-small:
-    padding: "0 0.75rem"
-    height: "2.25rem"
-  row-button:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0 0.625rem"
-    height: "2rem"
+    backgroundColor: "{colors.live-wash}"
+    textColor: "{colors.ice}"
   input:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.none}"
+    backgroundColor: "{colors.row}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.control}"
     padding: "0.5rem 0.75rem"
     height: "2.75rem"
-  nav-link-current:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    padding: "0 0.75rem"
-    height: "2.5rem"
+  timing-row-p1:
+    backgroundColor: "{colors.electric-blue}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.square}"
+  panel:
+    backgroundColor: "{colors.panel}"
+    rounded: "{rounded.panel}"
+  live-pill:
+    backgroundColor: "{colors.live-wash}"
+    textColor: "{colors.sky}"
+    padding: "calc(10 * 100vw / 2752) calc(20 * 100vw / 2752)"
   rail-link-current:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    padding: "0 0.75rem"
+    backgroundColor: "{colors.electric-blue}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.control}"
     height: "2.75rem"
-  table-head:
-    backgroundColor: "{colors.shade}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    padding: "{spacing.cell}"
-  tag:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0.125rem 0.5rem"
   tag-solid:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  flash:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    padding: "0.625rem 0.875rem"
-  evaluate-box:
-    backgroundColor: "{colors.paper}"
-    padding: "1.125rem"
+    backgroundColor: "{colors.electric-blue}"
+    textColor: "{colors.ice}"
+    rounded: "{rounded.control}"
 ---
 
-# Design System: Viltrum datasheet set
+# Design System: Viltrum Live Timing
 
 ## Overview
 
-**Creative North Star: "The Component Datasheet"**
+**Creative North Star: "The Timing Tower"**
 
-Viltrum is documented the way a chip vendor documents a part. Every page of v.rustapi.cloud is one document of a set: the Datasheet (`/`), Performance characteristics (`/fast/`), Application notes (`/blog/`) and the Evaluation kit (`/login`, `/items`, `/users`, `/account`). All of them link one stylesheet, `/static/sheet.css`, served by this binary, and every byte (fonts included) comes from the same origin. The sheet is white, the print is black, and the structure is carried by ruled lines, numbered sections and captioned tables, never by color, boxes with shadows, or decoration.
+v.rustapi.cloud is a live timing screen for a race where the visitor drives the lap. The first viewport is a seven-segment lap clock that times a real `GET /api/v1/health` from the browser, a track map that splits the round trip into two sectors (Wire, and Inside Viltrum from the server's own logged handler time), and a compact tower of HttpArena places. Everything below is the classification and the pit wall: square timing rows, broadcast caps, numbers that are either measured on this server right now or linked to the board that published them.
 
-Density is a reference document's density: compact tables with tabular figures, short captions that a reader can cite ("Table 2", "Figure 1", "Section 9"), test conditions as superscript footnotes, and prose held to a 68ch measure. The pages are light only. State is shown by inverting black and white, and anything that moves snaps rather than fades.
+The world is Night Halftone: a near-black ground, slightly lifted rows, ice-white type and numerals, sky blue for anything live, and an electric-blue fill reserved for what is fastest or what the visitor should press. The only texture is a halftone dot plate glowing behind the clock, masked to an ellipse. Depth comes from tonal rows and a blue glow on lit segments, never from cast shadows. One stylesheet (`static/sheet.css`) dresses the overview, the demo pages (login, items, users, account) and the /fast/ and /blog/ pages built in other repos.
 
-Numbers on these pages are readings, not claims. A table shows a measured spread (typ/max) only where one exists; the landing's live readings are single values, so their tables are Value + Conditions. Raster figures (the link cards, the chart card) are drawn from code in the same black and white, with the same type.
+Product truths that constrain the visuals: zero third-party dependencies (fonts, plate, logo and script are served by the binary from `static/`), same-origin assets only, live readings come from the running server through `/api/v1/stats`, and no number on the page is invented. Without JS every page is complete; JS only makes it live.
 
 **Key Characteristics:**
-- Two inks only: black print (#111111) on white paper (#ffffff); gray for secondary text and hairlines, never a hue.
-- Archivo Narrow names things (part number, section heads, captions, table heads, nav, buttons); Archivo carries prose and cells; mono only in code.
-- Ruled structure: 2px black rules open and frame, 1px black rules divide, light gray hairlines separate table rows.
-- Square corners and no shadows, anywhere.
-- Every page opens with the same title block (doc head) and closes with the same page foot naming the document and its revision.
-- State change inverts black and white.
+- Seven-segment digits drawn in CSS, lit ice with a blue glow, unlit segments a ghost of ice.
+- Archivo Narrow uppercase broadcast caps for every label, heading and table head.
+- Electric-blue square cells mark P1 and the one primary action; sky marks live data.
+- Overview sized in comp pixels (`--px`, 1/2752 of the viewport) so the first viewport holds the approved proportions; working pages size in rem.
+- Halftone plate behind the clock as the single material; no imagery, no 3D.
 
 ## Colors
 
-A strict monochrome: ink and paper, with two grays that only ever play supporting roles.
+Five pinned colours and the tones derived from them: a cold night ground with ice type and two blues that each mean one thing.
 
 ### Primary
-- **Ink** (#111111): All primary text, every rule and frame, filled buttons, the current item in the doc nav and the kit index, the Figure 1 stage being inked, the flash message, the selection highlight, the focus ring, form accent and caret. Near black rather than pure black, so large type sits softly on white.
+- **Electric Blue** (`electric-blue`): what is fastest and what to press. Fills P1 rows on the tower and the position cell of P1 rows on the Classification, the Run a lap button, primary buttons, the current demo rail link, solid tags, the spec-list square bullets, the fresh-row flash, text selection, and the glow around lit segments. Hover lifts to **Electric Blue Hi** (`electric-blue-hi`); a busy Run button sinks to **Electric Blue Disabled** (`electric-blue-disabled`).
+
+### Secondary
+- **Sky** (`sky`): live data and links. The pulse dot, the LIVE pill text, the rail fill and the marker's ring, the Wire sector bracket, lit track stages, reading values, request times in the feed, links, inline code, chart lines, focus outlines, current nav underline.
 
 ### Neutral
-- **Paper** (#ffffff): The page, quiet buttons, inputs, and the text on any inverted (ink) surface.
-- **Secondary Ink** (#4a4a4a): Secondary text only: the lede, footnotes, table conditions columns, descriptions, notes under actions, the license line, locked kit pages, input placeholders. About 8.9:1 on Paper and 7.6:1 on Shade, so it stays AA at the smallest sizes used.
-- **Shade** (#ececec): The background of table head rows and definition-list terms, inline `code`, and the scrollbar track. Never a panel or card background.
-- **Hairline** (#c4c4c4): The 1px separator between table body rows, log rows and kit index links, and the chart grid. Never used for text.
+- **Ground** (`ground`): page background, theme colour, the knock-out behind sector labels.
+- **Row** (`row`) and **Row Raised** (`row-raised`): input fields, rail links and their hover, blockquotes.
+- **Panel** (`panel`): every framed surface: tower, boards, feed, listings, tables, charts, meta lists.
+- **Ice** (`ice`): all primary type, lit segments, the marker dot, the Inside Viltrum bracket.
+- **Ice Dim** (`ice-dim`): table heads, captions, conditions, footnotes, the licence line.
+- **Rule** (`rule`): panel borders and section rules. **Divider** (`divider`): hairlines between rows inside a panel. **Bar Rule** (`bar-rule`): the thick line under the top bar and over the foot. **Rail** (`rail`): the unfilled track line.
+- **Live Wash** (`live-wash`): the LIVE pill and quiet-button hover.
+- **Muted** (`muted`): placeholders and locked rail links only.
+- **Unlit** (`unlit`): off segments and the off decimal point; just visible enough to show the digit's frame.
 
 ### Named Rules
-**The Two Inks Rule.** Nothing on the set has a hue: not links, not states, not charts, not the link cards. If a new element needs emphasis, it gets weight, size, a rule or an inversion.
+**The Two Blues Rule.** Electric blue means fastest or press here; sky means live or linked. A blue that means neither does not belong on the page.
 
-**The Inversion Rule.** A state is shown by swapping ink and paper: the current document in the doc nav, the current kit page, button hover, the Figure 1 stage the request has reached, a freshly logged request, the live pulse square, a solid tag, the flash message.
+**The Night Halftone Rule.** No colour outside this family: no green, red, amber or magenta, not even for sectors, deltas or status. The comp's green and magenta sectors became sky and ice at build.
 
 ## Typography
 
-**Display Font:** Archivo Narrow (with Arial Narrow, Roboto Condensed, then Archivo)
-**Body Font:** Archivo (with system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
-**Label/Mono Font:** ui-monospace (Cascadia Mono, SF Mono, Menlo, Consolas), in code only
+**Display Font:** Archivo Narrow (with Arial Narrow, Roboto Condensed)
+**Body Font:** Archivo (with system-ui)
+**Label/Mono Font:** Archivo Narrow for labels; the system monospace stack for code and the request feed
 
-**Character:** A condensed grotesque for names and an even-width grotesque for reading, the pairing of a printed component datasheet. Both are variable woff2 (latin subset) self-hosted in `static/fonts/`, `font-display: swap`; the narrow face is preloaded on pages whose first view leads with it.
+**Character:** Condensed broadcast caps over a plain grotesque; the narrow face carries the timing-screen voice, the body face stays out of its way. Both are served from `static/fonts/` as variable woff2. Body sets `tabular-nums` so every column of numbers lines up.
 
 ### Hierarchy
-- **Display** (600, clamp(3.25rem, 7.2vw, 6rem), 0.88): The part number "Viltrum" in the landing's title block. Once per site.
-- **Headline** (600, clamp(2.5rem, 5vw, 4rem), 0.95): The document title of `/fast/` and `/blog/`; an application note's title steps down to clamp(2.25rem, 4.6vw, 3.75rem). The kit's page title is a fixed 2rem.
-- **Description** (500, clamp(1.375rem, 2.3vw, 2rem), 1.15): The part's one-line description under the part number.
-- **Title** (600, 1.5rem, 1.1; 1.3125rem under 760px): Numbered section heads ("5 Electrical characteristics") and article h2.
-- **Subtitle** (600, 1.1875rem): Numbered subsection heads ("6.2 ...") and the first page's column heads.
-- **Body** (400, 1rem, 1.55): Prose, max 68ch. Articles read at 1.0625rem / 1.65.
-- **Table** (400, 0.9375rem, 1.4, tabular figures): Table cells; numeric columns right-aligned and never wrapped.
-- **Caption** (600, 0.9375rem, 1.3, Narrow): "Table 2. ...", "Figure 1. ...", "Example 3. ...", the "Evaluate it" box title, and button text at 1.0625rem.
-- **Label** (600, 0.875rem, 1.25, Narrow): Table head cells, field labels, tags, row buttons, the page foot.
-- **Footnote** (400, 0.8125rem, 1.45, Secondary Ink): Test conditions and sources, keyed by superscript (1), (2).
-- **Code** (mono, 0.8125rem, 1.6): Listings in a 1px black frame; inline `code` at 0.875em on Shade.
+- **Display** (500, 109 comp px, 0.78): the LAST LAP label beside the clock. The unit beside the digits is heavier (700, 150 comp px) with a blue text glow.
+- **Headline** (500, 58 comp px, 1, uppercase): section heads (Classification, Live timing, Under the hood). The overview's VILTRUM title is 76 comp px. Working pages use 600, clamp(2rem, 4vw, 3.25rem).
+- **Title** (500, 44 comp px, 1.1, uppercase): sub-heads beside code listings.
+- **Body** (400, 32 comp px, 1.55): overview prose, capped at 62ch. The pitch line uses the narrow face at 34 comp px, 1.3. Articles on /blog/ use 1.0625rem, 1.7, max 68ch.
+- **Label** (500, 26–32 comp px, uppercase): nav, tower, boards, track ends and stages, captions. Working pages use 0.8125rem.
+- **Digits**: not a font. Each digit is seven CSS segments (see Components).
 
 ### Named Rules
-**The Narrow Names Rule.** Archivo Narrow names things (part number, document titles, section heads, captions, table heads, nav, buttons, tags, the page foot). Archivo is for sentences and cell values. Mono appears only where the text is code.
+**The Broadcast Caps Rule.** Labels, heads, buttons and table heads are Archivo Narrow uppercase; prose, table cells with sentences, and code are not.
 
-**The Citable Number Rule.** Section heads carry their number in a fixed-width slot (2.25rem, tabular), and every table, figure and listing carries a numbered caption in sentence case. Captions are never uppercase or tracked open.
+**The Micro Rule.** Units keep their case. Any element that holds a duration sets `text-transform: none` (the sector values, board cells with code), because "µs" uppercased reads as "MS".
 
 ## Layout
 
-One sheet, `max-width: 86rem`, centered, with a fluid gutter of clamp(1rem, 3vw, 2.5rem). The doc head and page foot rules run edge to edge while their content aligns with the sheet's edge (`--edge`). Sections open with a 2px ink rule, 3.5rem above (2.75rem under 760px) and 1.25rem below.
+The overview is one centred column, 69.1vw wide (`--col-w`), and every overview measure is written in comp pixels: `--px` is `100vw / 2752`, the width of the approved comp, so the first viewport keeps its measured proportions at any desktop width. Rhythm in comp px: 22–28 inside a block, 62–80 between blocks, 110 before a section head, 140 before the foot.
 
-- **Datasheet first page (`/`):** a title block (part number and description, the lede, and the framed "Evaluate it" box at the right holding the actions), then four columns under one 2px rule: 1 Features, 2 Applications, 3 Description with the Device information table, and Figure 1. Columns are divided by 1px ink rules. Further sections alternate prose and a listing or figure in a 0.9fr / 1.1fr pair.
-- **Evaluation kit:** a 13.5rem index column (kit pages, live status, who is signed in, Sign out) with a 1px ink rule to its right, and the main column with a page bar (title, count, the matching API route) closed by a 2px rule.
-- **Performance and Application notes:** an intro block, then numbered sections; charts in two columns.
+The first viewport stacks: top bar (140), lap clock with halftone behind it, Run a lap, the track map, then a two-column intro (pitch and install line, and the 496-wide tower). Classification starts at the fold. Below, sections alternate full-width boards with `pair` rows (prose 0.85fr, code listing 1.15fr) and a two-column live grid (readings, request feed).
 
-**Breakpoints:** at 1100px the first page goes to two columns and pairs stack; at 760px everything is one column, the doc nav becomes a full-bleed horizontally scrolling strip, the kit index becomes a top band with the kit pages as equal tabs, and optional table columns (`.opt`) hide; at 480px the doc nav drops Docs (it stays in the page foot) so no nav item is ever clipped.
+Working pages (demo, /fast/, /blog/) use the same column and ground at reading sizes in rem: the demo is a 14rem index rail plus main area; /fast/ a two-column chart grid; /blog/ a 68ch article.
 
-**Spacing rhythm:** table cells 0.5rem / 0.75rem; component gaps 0.75rem; block gaps 1.5rem; between pairs and major blocks 2.5rem; section top 3.5rem; page foot 4rem below content.
+**Responsive.** Under 1100px `--px` is fixed at 0.5px, the column becomes `100vw - 48px` and the tower column 300px. Under 760px the column is `100vw - 32px`, body is 16px, the clock scales on its own `--px` of 0.4px with the label stacked above the digits, the track uses 0.5px with sector names set over their values, the tower hides (the full Classification follows), every grid goes to one column, the demo rail turns into a row of tabs, and optional table columns drop.
 
 ## Elevation & Depth
 
-The set is flat. There are no shadows, no blur, no layered surfaces. Depth is replaced by line weight and inversion: a 2px ink rule says "a document, a section or a table starts here", a 1px ink rule divides inside it, a hairline separates rows, and an ink fill marks the current or active thing.
+Flat tonal layering. Ground, then panel and row tones a step lighter, separated by rule-coloured borders; nothing casts a shadow. The one luminous effect is light, not elevation: lit segments, the lit decimal point and the lap unit glow electric blue, and the rail marker carries a sky ring and halo.
+
+### Shadow Vocabulary
+- **Segment glow** (`filter: drop-shadow(0 0 calc(12 * var(--px)) rgba(31,63,255,1)) drop-shadow(0 0 calc(44 * var(--px)) rgba(31,63,255,.75))`): lit segments and the lit decimal point only. The shape is clipped on `::before` so the filter on the segment itself is not clipped away.
+- **Unit glow** (`text-shadow: 0 0 calc(10 * var(--px)) rgba(31,63,255,.9), 0 0 calc(34 * var(--px)) rgba(31,63,255,.55)`): the ms / s unit.
+- **Marker halo** (`box-shadow: 0 0 0 calc(7 * var(--px)) #47c6ff, 0 0 calc(30 * var(--px)) #47c6ff`): the car on the rail.
+- **Quiet outline** (`box-shadow: inset 0 0 0 1px #1f2e40`): quiet buttons, row buttons, outlined tags.
 
 ### Named Rules
-**The Rule Weights Rule.** 2px ink: doc head bottom, page foot top, section heads, table top and bottom, the Evaluate box, the log, the empty state. 1px ink: column dividers, the kit index edge, controls, listings, figures, blockquotes, table head underline. 1px Hairline: between body rows only. No other weights.
-
-**The No Shadow Rule.** No `box-shadow` or `filter: drop-shadow` on any surface, including the link cards.
+**The Lit Not Lifted Rule.** Glow is for things that are switched on (segments, the marker). Panels and buttons never get a shadow.
 
 ## Shapes
 
-Every corner is square (0px): buttons, inputs, tags, listings, tables, the Evaluate box, the chart frame. The only filled shapes are small squares: the 0.3125rem list bullet, the 0.5rem live pulse, and the drawn triangles in the revision table's delta marks. Dashed outlines mean "outside the system or not yet": the Client stages at both ends of Figure 1, and a disabled button while it runs.
+Square timing geometry. P1 cells, rows and the spec-list bullets are hard squares; panels round only slightly (6 comp px on the overview, 4px on working pages), controls 3px (4 comp px on the overview), badges 2px. Round shapes are reserved for live things: the pulse dot and the marker. Segments are hexagonal bars cut with `clip-path` (horizontal bars pointed at both ends, vertical bars pointed top and bottom). Track sectors are open brackets: three-sided outlines with the label knocked out of the top edge on the ground colour. Track stages are the inverse: open at the top, closed below.
+
+The halftone plate (`static/halftone.png`, a 240x150 patch of the approved comp mirror-tiled to 480x300, 48 colours, provenance in its tEXt chunk) tiles at 480 comp px behind the clock, masked by a radial ellipse (66% by 78% at 50% 46%, solid to 42%).
 
 ## Components
 
-### Buttons
-Solid, square, typeset in the narrow face; they invert on hover.
-- **Shape:** square corners (0px), 2px ink border.
-- **Primary:** Ink fill, Paper text, 600 1.0625rem Archivo Narrow, min height 2.75rem, padding 0 1.125rem. In the Evaluate box it runs full width at 3.25rem with the arrow pushed to the right edge.
-- **Hover / Focus:** hover swaps ink and paper (0.12s color transition); focus is a 3px ink outline offset 3px.
-- **Quiet:** Paper fill, ink text, inverting to ink on hover. Used for Run test and Sign out.
-- **Small:** 2.25rem tall, 1px border, 0.9375rem text.
-- **Disabled (running):** dashed border, Paper fill, Secondary Ink text, progress cursor.
-- **Row button:** 2rem tall, 1px border, label type; the per-row Delete in kit tables.
-- **Icons:** inline SVG in `currentColor` only (the arrow, the GitHub star), 1 to 1.125rem.
+### Lap Clock (signature)
+The hero. LAST LAP in display caps, then three seven-segment digits with a decimal point, then the unit.
+- **Digit anatomy:** `.seg-d` is 146x240 comp px holding seven `<i>` segments `a`–`g` (28 comp px thick); `data-v` on the digit selects which segments light (`0`–`9`, and `-` for the middle bar only). Off segments show `unlit`, lit ones `ice` with the segment glow; colour changes over 0.14s ease-out.
+- **Decimal point:** `.seg-dp`, 32 comp px square; `.on` lights it.
+- **Hooks:** `#seg` holds the digits and carries the accessible label ("Last lap 2.41 milliseconds"); `#seg-unit` is the unit. JS rebuilds `#seg` on every lap. Values under 10 ms print two decimals, under 100 one, under 1000 none; at a second or more the unit becomes `s`. Before the first lap the clock shows three dashes.
 
-### Tags
-- **Style:** 1px ink border, label type at 0.8125rem, square. Solid variant inverts (superuser).
-- Revision table badges and delta marks follow the same rule: solid ink for "up / release", outlined for "down".
+### Run a Lap Button
+- **Shape:** 630x100 comp px, 4 comp px corners, centred under the clock.
+- **Color:** electric blue fill, ice caps at 70 comp px; hover electric blue hi over 0.18s; while timing it reads "Timing", is disabled, and sinks to electric blue disabled with a progress cursor.
+- **Hook:** `#send`, rendered `hidden` and revealed by JS. One lap runs automatically 900ms after load.
 
-### Tables
-The core component of the set.
-- 2px ink rules top and bottom; head row on Shade with a 1px ink underline, label type, bottom-aligned; body rows split by Hairline; no rule under the last row.
-- Caption above, left aligned, caption type, numbered.
-- Parameter column at 600; Conditions column in Secondary Ink; numeric columns right aligned, tabular, unwrapped.
-- Empty rows say what to do next in Secondary Ink ("No items yet. Add one above, or POST ...").
-- Wide tables scroll inside `.tbl-wrap`; on `/fast/` the first column sticks.
+### Track Map
+Client, rail, Client. The rail (`#rail`) carries a dark line, a sky fill and the ice marker, all positioned by one custom property `--at` (0% to 100%).
+- **Sectors:** two brackets above the rail: Wire (sky, 13.3% to 57.9%) with value `#s-wire`, Inside Viltrum (ice, 57.9% to 90.3%) with value `#s-in`. Values print as "-.-- ms" until measured. Inside Viltrum is the handler time the server logged for this exact request (newest `/api/v1/health` row in `/api/v1/stats` past the last seen sequence); Wire is the round trip minus that. If the server time is missing or larger than the round trip, both stay dashed.
+- **Stages:** `#path` lists Accept, Parse, Route, Handler, Write under the rail; `li.on` lights a stage sky as the marker passes it.
+- **Motion:** the marker runs only after the response is back, over 720ms with an ease-out cubic (`1 - (1 - k)^3`) on requestAnimationFrame; the clock and sectors print when it arrives. Under reduced motion `--at` jumps to 100% and values print at once.
+
+### Timing Tower and Classification Board
+- **Tower:** a panel of six rows (position, test, field size); 41 comp px rows on divider hairlines. P1 rows fill electric blue edge to edge, square.
+- **Board:** the full Classification in a panel; uppercase narrow cells, ice-dim heads over a 3 comp px rule; only the position cell of a P1 row fills electric blue. Every row links its HttpArena board. The same board style carries the Spec sheet and Get it tables with sentence-case Archivo cells.
+
+### Live Readings and Request Feed
+- **Readings:** a ruled table: uppercase label, sky value (38 comp px), ice-dim condition. Values bound to the server carry `data-live` (`requests`, `uptime` with `data-s` seed seconds, `rss`, `store`); JS polls `/api/v1/stats` (every 3s with the feed present, else 5s, paused while hidden) and ticks uptime every second.
+- **Feed:** a panel headed by the pulse; `#wire-rows` lists method, route, status, time in mono, newest first, each with `data-seq`. Rows the page has not shown yet flash electric blue fading to transparent over 1.6s (`cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Pulse:** a 14 comp px sky dot (7px on working pages). Each fresh reading restarts its beat: from ice at 1.7x scale back to sky over 0.9s on the same curve.
+
+### Buttons (working pages)
+- **Shape:** 3px corners, 2.75rem minimum height (2.25rem small, 2rem row buttons).
+- **Primary:** electric blue, ice uppercase narrow 1.0625rem; hover electric blue hi over 0.15s; disabled at 60% opacity.
+- **Quiet / Row:** transparent with a 1px inset rule outline, sky text; hover live wash with ice text.
+- **Overview small (Copy):** electric blue, 30 comp px caps. Text links styled as buttons (Open the live dashboard) are sky, underlined, uppercase.
 
 ### Inputs / Fields
-- **Style:** 1px ink border, Paper fill, square, 2.75rem tall, body type; label above in label type with a 0.375rem gap.
-- **Focus:** the 3px ink outline, offset 0.
-- **Placeholder:** Secondary Ink at full opacity.
-- **Copy line:** a framed mono line (the install command) with a Copy button behind a 1px ink divider that inverts on hover.
+- **Style:** row fill, 1px rule border, 3px corners, 2.75rem tall; the label above in ice-dim uppercase narrow.
+- **Focus:** 2px sky outline, border turns sky.
 
 ### Navigation
-- **Doc head:** logo mark (2rem) and "Viltrum" at 600 1.375rem Narrow on the left; the documents of the set on the right (Datasheet, Performance, Evaluation kit, Docs, GitHub with the star), 500 1rem Narrow, 2.5rem targets. The current document is inverted; hover thickens the underline to 2px. A 2px ink rule closes it. Generated by `doc_head()` in `views.v`; `/fast/` and `/blog/` carry a copy of the markup.
-- **Kit index:** numbered rows (1 Items, 2 Users, 3 Account) between 2px rules, current row inverted, locked rows in Secondary Ink on the sign-in page. Below 760px they become equal tabs.
-- **Page foot:** a 2px rule, then "Viltrum · <document> · Rev <version>" at 600, the link row (Docs, Source, HttpArena results, Submit document feedback), and the license line in Secondary Ink. No page number: a web page is one page. Generated by `doc_foot()`.
-- **Links:** inherit ink, 1px underline at 0.2em offset, 2px on hover.
-
-### Evaluate box (signature)
-A 2px ink frame in the landing's title block holding the caption "Evaluate it", the primary action (Open the live dashboard, which signs in as the demo admin in one click), the install copy line, a note in Secondary Ink, and the Star link. It sits inside the first viewport on a phone.
-
-### Figure 1, the typical application (signature)
-A vertical path of stages (Client, Accept, Parse, Route, Handler, Write, Client): each a 1px-framed box in label type, joined by a 1px ink line, with its description in Secondary Ink. **Run test** sends a real `GET /api/v1/health`; only when the response returns do the stages ink in order (90ms apart, each inverting as the request reaches it and releasing as it moves on), and the last Client stays inked with the measured result. The round trip also prints into Table 2's "Round trip, this visit" row. With reduced motion the value prints and only the final stage inks.
-
-### Live readings and the request log
-Values marked `data-live` refresh from `/api/v1/stats` every 5s while the tab is visible, and the uptime clock ticks between polls. The live pulse is a 0.5rem ink square that inverts once (0.9s, stepped) on each fresh reading. The request log lists the last requests newest first in a four-column grid (Method, Route in mono, Status, Time); a new row lands inverted for 1.2s, stepped. All animation is disabled under `prefers-reduced-motion`.
-
-### Figure cards (rasters)
-The landing link card (`static/og.png`), the `/fast/chart.svg` chart card and the application notes' link cards are 1200x630 white cards with a 4px ink frame, a 3px rule under the "Viltrum" header line, a 2px rule over the foot line, ink and Secondary Ink text in Archivo Narrow, and a 4px ink line with an open end marker for data. They are drawn from code as SVG (`results.py chart_svg`, `viltrum-site/build.py og_svg`) and rasterized by ImageMagick on the build host with static Archivo and Archivo Narrow TTFs (400 to 700) cut from the same woff2 and installed in `/usr/local/share/fonts/archivo`.
-
-### Part models (signature)
-Two turning 3D models, asked for by the user on 2026-12-19: the package in the landing's title block (between the lede and the Evaluate box; after the Evaluate box on a phone) and Figure 3, the evaluation module, in Section 10. The meshes were generated with fal.ai (FLUX image, then TRELLIS mesh), slimmed by `scripts/slim_glb.py` (grayscale JPEG texture, 16-bit indices) into `static/models/*.glb`, and drawn by `static/part.js`, our own ~150-line WebGL2 viewer: flat shading from screen-space derivatives, the texture's lightness only, and an 8x8 Bayer threshold to ink (#111111) or paper. So the models obey the Two Inks Rule pixel by pixel. They sit in a 1px ink frame, turn slowly only while on screen (never under reduced motion), follow a drag, and load only near the viewport. Their captions say "illustration" and footnote (3) names how they were made; they are the only generated images on the set, and they never stand in for a reading.
+- **Top bar:** 140 comp px, bar-rule line below. Logo and VILTRUM in 64 comp px caps, then the LIVE pill (pulse, "LIVE · Revision x.y.z" on live wash), then nav right-aligned: Overview, Performance, Demo, Notes, GitHub in 32 comp px caps. Hover sky; current page sky with a 3 comp px sky underline. Under 760px the bar wraps and the nav scrolls sideways at 14px.
+- **Demo rail:** numbered rail links on row fill, current one electric blue; locked links in muted on the sign-in page.
+- **Foot:** bar-rule line above; "Viltrum · page · Revision" in caps, outside links, licence right in ice-dim.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** link `/static/sheet.css` from every page of the set and open it with the doc head and close it with the page foot.
-- **Do** mark state by inverting ink and paper (#111111 / #ffffff).
-- **Do** use 2px ink rules to open and frame, 1px ink rules to divide, Hairline (#c4c4c4) only between rows.
-- **Do** number sections and caption every table, figure and listing ("Table 2. ..."), in sentence case.
-- **Do** put test conditions in a Conditions column or a superscript footnote, and show typ/max only where a measured spread exists.
-- **Do** keep numbers tabular and right aligned, and keep prose at 68ch or less.
-- **Do** self-host every font and asset on the same origin.
-- **Do** draw icons as inline SVG in `currentColor`, and raster cards from code in the same two inks and type.
-- **Do** snap animated state changes (`steps(1, end)`) and turn all motion off under reduced motion. The part models' slow turn is the one continuous motion, and it stops off screen and under reduced motion.
+- **Do** size anything in the overview's first viewport in comp pixels (`calc(N * var(--px))`) and anything on a working page in rem.
+- **Do** keep electric blue for P1 cells, the primary action and the current location, filled edge to edge with square corners.
+- **Do** show only numbers measured on this server (the lap, the sectors, `data-live` readings) or published elsewhere with a link, a method and a date.
+- **Do** set `text-transform: none` on any element that prints µs.
+- **Do** render the page complete without JS: dashes in the clock and sectors, server-rendered readings and feed; JS reveals Run a lap and Copy.
+- **Do** let reduced motion skip the marker run and print values directly; the global rule cuts every animation and transition to 0.01ms.
+- **Do** serve every asset from the binary (`/static/`): fonts, plate, logo, script.
 
 ### Don't:
-- **Don't** introduce any hue, gradient or tinted surface, including in charts and link cards.
-- **Don't** add a dark theme; the set is light only (`color-scheme: light`).
-- **Don't** round a corner or cast a shadow.
-- **Don't** set captions, labels or headings in uppercase or with open (positive) letter spacing; display type only tightens (-0.01em to -0.03em).
-- **Don't** use Secondary Ink for primary text or for an interactive label, except a locked kit page.
-- **Don't** use mono outside code, or Archivo Narrow for running prose.
-- **Don't** add a page number to the page foot.
-- **Don't** load fonts, scripts or images from a third-party host.
-- **Don't** print a figure that is not read from live data or a linked source; the part models are the one exception, captioned as illustrations.
+- **Don't** use a colour outside the Night Halftone family, including status greens and reds.
+- **Don't** add 3D models or WebGL scenes; the halftone plate behind the clock is the only material.
+- **Don't** invent metrics, placeholder numbers, customer logos or adoption counts.
+- **Don't** uppercase "µs".
+- **Don't** set digits on the clock with a font; extend the segment shapes.
+- **Don't** give panels or buttons a drop shadow; glow belongs to lit things.
+- **Don't** load anything from another origin (no font CDN, no analytics, no third-party script).
