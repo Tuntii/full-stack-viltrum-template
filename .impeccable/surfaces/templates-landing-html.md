@@ -7,7 +7,7 @@ related_targets: ["templates/login.html","templates/items.html","templates/users
 
 ## Scope
 
-v.rustapi.cloud as one site, four surfaces, one world (user, 2026-12-04: "site parça parça duruyor"):
+v.tuntii.com as one site, four surfaces, one world (user, 2026-12-04: "site parça parça duruyor"):
 - `/` landing (Persuade): Viltrum's datasheet first page; action = open the live dashboard (one-click demo
   sign-in), copy `v install Tuntii.Viltrum`, star the repo.
 - `/login`, `/items`, `/users`, `/account` (Operate): the evaluation kit; restraint, scan speed.

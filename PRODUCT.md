@@ -9,7 +9,7 @@ web
 ## Users
 
 - **Developers evaluating Viltrum**, the HTTP framework for the V language. They land on the public demo
-  (https://v.rustapi.cloud) from the Viltrum README, HttpArena, or a link, and want to judge in a minute
+  (https://v.tuntii.com) from the Viltrum README, HttpArena, or a link, and want to judge in a minute
   whether the framework is real, fast, and pleasant to build with.
 - **Developers starting a project from this template**: they clone it, run `v run .`, and extend the
   server-rendered admin UI and the JSON API with their own models.
@@ -20,7 +20,7 @@ A full-stack starter on Viltrum 2.x in one process: server-rendered pages with V
 cookie session for the browser, a JSON API under `/api/v1` (Bearer token or the same cookie), and an
 in-memory store. The public deployment doubles as Viltrum's live demo: its root page introduces the
 framework (confirmed by the user, 2026-10-23), and signing in opens the template's admin dashboard.
-Since 2026-12-04 the whole of v.rustapi.cloud reads as one document set, Viltrum's datasheet (the user:
+Since 2026-12-04 the whole of v.tuntii.com reads as one document set, Viltrum's datasheet (the user:
 "site parça parça duruyor"): `/` the datasheet, `/items` and the other dashboard pages the evaluation kit,
 `/fast/` the performance characteristics (viltrum repo, `benches/fast/page`), `/blog/` the application
 notes (viltrum-site repo). All four link the one stylesheet this binary serves, `/static/sheet.css`.

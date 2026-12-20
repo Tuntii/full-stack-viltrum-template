@@ -1,6 +1,6 @@
 ---
 name: Viltrum datasheet set
-description: v.rustapi.cloud documents Viltrum as a part, a component datasheet set in black print on white paper.
+description: v.tuntii.com documents Viltrum as a part, a component datasheet set in black print on white paper.
 colors:
   ink: "#111111"
   ink-secondary: "#4a4a4a"
@@ -153,7 +153,7 @@ components:
 
 **Creative North Star: "The Component Datasheet"**
 
-Viltrum is documented the way a chip vendor documents a part. Every page of v.rustapi.cloud is one document of a set: the Datasheet (`/`), Performance characteristics (`/fast/`), Application notes (`/blog/`) and the Evaluation kit (`/login`, `/items`, `/users`, `/account`). All of them link one stylesheet, `/static/sheet.css`, served by this binary, and every byte (fonts included) comes from the same origin. The sheet is white, the print is black, and the structure is carried by ruled lines, numbered sections and captioned tables, never by color, boxes with shadows, or decoration.
+Viltrum is documented the way a chip vendor documents a part. Every page of v.tuntii.com is one document of a set: the Datasheet (`/`), Performance characteristics (`/fast/`), Application notes (`/blog/`) and the Evaluation kit (`/login`, `/items`, `/users`, `/account`). All of them link one stylesheet, `/static/sheet.css`, served by this binary, and every byte (fonts included) comes from the same origin. The sheet is white, the print is black, and the structure is carried by ruled lines, numbered sections and captioned tables, never by color, boxes with shadows, or decoration.
 
 Density is a reference document's density: compact tables with tabular figures, short captions that a reader can cite ("Table 2", "Figure 1", "Section 9"), test conditions as superscript footnotes, and prose held to a 68ch measure. The pages are light only. State is shown by inverting black and white, and anything that moves snaps rather than fades.
 
