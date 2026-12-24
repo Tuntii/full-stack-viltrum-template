@@ -156,6 +156,16 @@ fn test_landing() {
 	assert signed_in.contains('class="link-btn" href="/items"') && !signed_in.contains('name="password"')
 }
 
+fn test_search_engine_files() {
+	app := demo_app()
+	robots := get(app, '/robots.txt', '')
+	assert status_of(robots) == 200 && body_of(robots).contains('Sitemap: https://v.tuntii.com/sitemap.xml')
+	sitemap := get(app, '/sitemap.xml', '')
+	assert status_of(sitemap) == 200 && header_of(sitemap, 'Content-Type') == 'application/xml'
+	assert body_of(get(app, '/', '')).contains('<link rel="canonical" href="https://v.tuntii.com/" />')
+	assert body_of(get(app, '/login', '')).contains('<meta name="robots" content="noindex" />')
+}
+
 fn test_login_is_the_locked_dashboard() {
 	body := body_of(get(demo_app(), '/login', ''))
 	assert body.contains('class="rail-link is-locked"')
