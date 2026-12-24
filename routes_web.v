@@ -20,6 +20,26 @@ const sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 '
 
+// For language models: llmstxt.org.
+const llms_txt = '# Viltrum
+
+> Viltrum is an HTTP framework for V with its own HTTP/1.1, HTTP/2, HTTP/3 and WebSocket engine, and Postgres and Redis clients on the same workers.
+
+This site is a demo served by Viltrum itself.
+
+## Docs
+
+- [Getting started](https://tuntii.com/en/playgrounds/viltrum/getting-started/)
+- [All guides](https://tuntii.com/en/playgrounds/viltrum/)
+- [Source](https://github.com/Tuntii/viltrum)
+- [The source of this demo](https://github.com/Tuntii/full-stack-viltrum-template)
+
+## More
+
+- [Performance](https://v.tuntii.com/fast/): measured for new commits on main
+- [Blog](https://v.tuntii.com/blog/)
+'
+
 fn register_web(mut app viltrum.App, shared store Store, hits &Hits, shared reqlog ReqLog) {
 	// The landing page introduces Viltrum; its numbers come from this process.
 	app.get('/', fn [shared store, hits, shared reqlog] (mut c viltrum.Ctx) {
@@ -30,6 +50,9 @@ fn register_web(mut app viltrum.App, shared store Store, hits &Hits, shared reql
 
 	app.get('/robots.txt', fn (mut c viltrum.Ctx) {
 		c.text(200, robots_txt)
+	})
+	app.get('/llms.txt', fn (mut c viltrum.Ctx) {
+		c.text(200, llms_txt)
 	})
 	app.get('/sitemap.xml', fn (mut c viltrum.Ctx) {
 		c.bytes(200, 'application/xml', sitemap_xml.bytes())

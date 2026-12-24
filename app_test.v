@@ -160,6 +160,8 @@ fn test_search_engine_files() {
 	app := demo_app()
 	robots := get(app, '/robots.txt', '')
 	assert status_of(robots) == 200 && body_of(robots).contains('Sitemap: https://v.tuntii.com/sitemap.xml')
+	llms := get(app, '/llms.txt', '')
+	assert status_of(llms) == 200 && body_of(llms).starts_with('# Viltrum')
 	sitemap := get(app, '/sitemap.xml', '')
 	assert status_of(sitemap) == 200 && header_of(sitemap, 'Content-Type') == 'application/xml'
 	assert body_of(get(app, '/', '')).contains('<link rel="canonical" href="https://v.tuntii.com/" />')
