@@ -3,12 +3,36 @@ module main
 // Browser pages: SSR with $tmpl + form POSTs + session cookie.
 import viltrum
 
+// For search engines: the public pages are the landing, /fast/ (served by nginx) and
+// the blog, which lists its own posts. The demo behind the sign-in is not one of them.
+const robots_txt = 'User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://v.tuntii.com/sitemap.xml
+Sitemap: https://v.tuntii.com/blog/sitemap.xml
+'
+
+const sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://v.tuntii.com/</loc></url>
+<url><loc>https://v.tuntii.com/fast/</loc></url>
+</urlset>
+'
+
 fn register_web(mut app viltrum.App, shared store Store, hits &Hits, shared reqlog ReqLog) {
 	// The landing page introduces Viltrum; its numbers come from this process.
 	app.get('/', fn [shared store, hits, shared reqlog] (mut c viltrum.Ctx) {
 		signed_in := if _ := require_user(shared store, c) { true } else { false }
 		c.html(200, view_landing(signed_in, request_origin(c), live_facts(shared store, hits, shared
 			reqlog)))
+	})
+
+	app.get('/robots.txt', fn (mut c viltrum.Ctx) {
+		c.text(200, robots_txt)
+	})
+	app.get('/sitemap.xml', fn (mut c viltrum.Ctx) {
+		c.bytes(200, 'application/xml', sitemap_xml.bytes())
 	})
 
 	app.get('/login', fn [shared store, hits, shared reqlog] (mut c viltrum.Ctx) {

@@ -7,53 +7,48 @@ related_targets: ["templates/login.html","templates/items.html","templates/users
 
 ## Scope
 
-v.rustapi.cloud as one site, four surfaces, one world (user, 2026-12-04: "site parça parça duruyor"):
-- `/` landing (Persuade): Viltrum's datasheet first page; action = open the live dashboard (one-click demo
-  sign-in), copy `v install Tuntii.Viltrum`, star the repo.
-- `/login`, `/items`, `/users`, `/account` (Operate): the evaluation kit; restraint, scan speed.
-- `/fast/` (Read, viltrum repo `benches/fast/page`): typical performance characteristics + revision history.
-- `/blog/` (Read, viltrum-site repo): application notes.
+v.rustapi.cloud as one site, four surfaces, one world (user, 2026-12-04: "site parça parça duruyor";
+2026-12-19: full redesign of the whole set, "tam anlamıyla tasarım olarak da değiştirelim"):
+- `/` landing (Persuade): action = run a real lap against this server, then open the live dashboard
+  (one-click demo sign-in), copy `v install Tuntii.Viltrum`, star the repo.
+- `/login`, `/items`, `/users`, `/account` (Operate): the pit wall; restraint, scan speed.
+- `/fast/` (Read, viltrum repo `benches/fast/page`): lap history per commit.
+- `/blog/` (Read, viltrum-site repo): engineering notes.
 `/stats/` stays out of scope.
 
-Constraints: black and white only (user-pinned 2026-10-23, restated 2026-12-04); light only, no dark theme
-(2026-12-04). One stylesheet, `/static/sheet.css`, served by the demo; /fast and the blog link it from the
-same origin. Every byte from our own server: Archivo + Archivo Narrow self-hosted in `static/fonts/`.
-Numbers only from live data (HttpArena boards with links and "Experimental" stated, results.json, the
-process); no invented claims.
+Constraints (2026-12-19): colour and dark ground now allowed (user lifted black-and-white and light-only);
+palette pinned by the user: Night Halftone #08090C #0F1218 #D9FBFF #47C6FF #1F3FFF, nothing else.
+Keep: the live Run test (real GET /api/v1/health), the HttpArena table, the code examples. The 3D part
+models are not required. One stylesheet served by the demo, linked by /fast and the blog. Every byte from
+our own server; zero dependencies. Numbers only from live data or linked sources.
+
+Approved comp: `.impeccable/mocks/timing-3.png` (comp round 2026-12-19, option 3 "Lap clock leads"),
+recoloured to the pinned palette at build: the comp's green and magenta sectors become sky and electric blue.
 
 ## Direction contract
 
-THESIS: Viltrum documented as a part. The site is its datasheet set: first page, characteristics,
-revision history, application notes, evaluation kit. Refuses the dark hero over feature cards and the
-terminal costume.
+THESIS: Viltrum on a live timing screen: the visitor's own request is the lap, the HttpArena boards are
+the classification. Refuses the framework landing template (dark hero, code window, feature cards).
 
-OWN-WORLD: White sheet, black print. 1px black rules inside, 2px black frames on title blocks and tables,
-square corners, no shadow, no hue; gray only for secondary text at AA. Archivo Narrow for the part number,
-section heads and table heads; Archivo for prose; tabular figures; mono only in code listings. Datasheet
-grammar: numbered sections a reader cites ("7.5 Electrical characteristics"), table and figure captions,
-test conditions as footnotes, typ/max columns where a reading has a measured spread (the landing's live
-readings are single values, so they show Value + Conditions), a page foot with the document and revision
-(no page number: a web page has one page).
-State change inverts black and white.
+OWN-WORLD: Night Halftone: deep black #08090C ground, #0F1218 rows, ice #D9FBFF type and numerals,
+electric blue #1F3FFF fills what is fastest (P1 rows, the lap, primary buttons), sky #47C6FF marks live
+data. A halftone dot screen glows behind the lap clock. Seven-segment digits drawn as flat segments;
+Archivo Narrow uppercase for broadcast labels, Archivo for prose, mono only in code. Square timing rows.
 
-STORY: The visitor reads the part number and its one-line description, scans Features, sees the typical
-application and the per-commit curve, runs the test and reads the measured value in the table, then opens
-the evaluation kit or copies the install line.
+STORY: The visitor reads LAST LAP, presses Run a lap, watches the marker run the request path and the two
+sectors (Wire, Inside Viltrum) fill with measured values, reads the classification, then copies the
+install line or opens the live dashboard.
 
-FIRST VIEWPORT: Doc head across the page (logo + Viltrum, doc nav: Datasheet, Performance, Evaluation kit,
-Docs, GitHub star; the current document inverted). Title block: "Viltrum" at display scale, "HTTP framework
-for V / that owns the wire", the lede; at its right the framed "Evaluate it" box holding the actions (Open
-the live dashboard, the install line with Copy, Star on GitHub). Below, four columns under one 2px rule:
-1 Features, 2 Applications, 3 Description (with the Device information table), Figure 1 the typical
-application (Client, Accept, Parse, Route, Handler, Write, Client) with "Run test". (Changed in build: the
-actions moved from the Description column to the title block so they sit inside the first viewport on a
-phone too. At ≤480px the doc nav drops Docs, which stays in the page foot, so no nav item is ever clipped.)
+FIRST VIEWPORT: Broadcast top bar (logo, VILTRUM, LIVE · Revision pill, nav). Giant seven-segment lap clock
+over the halftone, LAST LAP to its left, RUN A LAP under it. The track map (Client → Accept → Parse →
+Route → Handler → Write → Client) with sector brackets. Below: VILTRUM, pitch, install line + Copy, Open
+the live dashboard; compact tower at right. CLASSIFICATION starts at the fold.
 
-FORM: Component datasheet first page (TI / Analog Devices), position 1 on the ordered list.
-seed:032bd82587525365
+FORM: Motorsport live timing in the user's Night Halftone palette, my top-ranked grounded candidate
+(IMPECCABLE’S PICK, position 1 on the ordered list), chosen by the user over the roll; seed:53e24f5144d740ea
 
-Signature interaction: "Run test" sends a real GET /api/v1/health; Figure 1's stages ink in order only as
-the real response returns, and the measured round trip prints into the Electrical characteristics row
-"Round trip, this visit". Reduced motion: the value prints, no inking.
+Signature interaction: Run a lap times a real GET /api/v1/health; the segments light, the marker runs
+the track, Wire = round trip minus the server's own time, Inside Viltrum = the server's time for that
+request from the request log. Reduced motion: values print, no run.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

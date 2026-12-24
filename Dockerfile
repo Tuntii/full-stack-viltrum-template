@@ -8,7 +8,7 @@
 
 FROM debian:bookworm-slim AS build
 ARG V_VERSION=0.5.2
-ARG VILTRUM_REF=v2.0.3
+ARG VILTRUM_REF=v2.12.0
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates curl unzip git gcc libc6-dev \
 	&& rm -rf /var/lib/apt/lists/*

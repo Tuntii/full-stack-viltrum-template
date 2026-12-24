@@ -141,18 +141,29 @@ fn test_landing() {
 	page := get(app, '/', 'X-Forwarded-Proto: https\r\n')
 	assert status_of(page) == 200
 	body := body_of(page)
-	assert body.contains('HTTP framework for V<br />that owns the wire')
+	assert body.contains('The HTTP framework for V that owns the wire')
+	assert body.contains('id="seg"') && body.contains('id="classification"')
 	// the one-click demo sign-in and the live process facts
 	assert body.contains('name="email" value="admin@example.com"')
 	assert body.contains('1 item, 1 user')
 	assert body.contains('curl -s https://x/api/v1/health')
-	assert !body.contains('class="btn" href="/items"')
+	assert !body.contains('class="link-btn" href="/items"')
 	// signed in, the landing links to the dashboard instead
 	login := send(app, 'POST', '/login', '', 'application/x-www-form-urlencoded',
 		'email=admin%40example.com&password=changethis')
 	jar := 'Cookie: ${header_of(login, 'Set-Cookie').all_before(';')}\r\n'
 	signed_in := body_of(get(app, '/', jar))
-	assert signed_in.contains('class="btn" href="/items"') && !signed_in.contains('name="password"')
+	assert signed_in.contains('class="link-btn" href="/items"') && !signed_in.contains('name="password"')
+}
+
+fn test_search_engine_files() {
+	app := demo_app()
+	robots := get(app, '/robots.txt', '')
+	assert status_of(robots) == 200 && body_of(robots).contains('Sitemap: https://v.tuntii.com/sitemap.xml')
+	sitemap := get(app, '/sitemap.xml', '')
+	assert status_of(sitemap) == 200 && header_of(sitemap, 'Content-Type') == 'application/xml'
+	assert body_of(get(app, '/', '')).contains('<link rel="canonical" href="https://v.tuntii.com/" />')
+	assert body_of(get(app, '/login', '')).contains('<meta name="robots" content="noindex" />')
 }
 
 fn test_login_is_the_locked_dashboard() {
